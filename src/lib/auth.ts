@@ -2,7 +2,12 @@ import { timingSafeEqual } from "node:crypto";
 import { requireIdentity } from "../../cursor/identity";
 
 export async function requireViewer(request: Request) {
-  return requireIdentity(request);
+  const identity = await requireIdentity(request);
+  if (identity instanceof Response) return identity;
+  if (identity.kind !== "person") {
+    return json({ error: "No autorizado." }, 403);
+  }
+  return identity;
 }
 
 export function syncTokenConfigured() {
