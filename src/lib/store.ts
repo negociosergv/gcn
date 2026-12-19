@@ -31,8 +31,10 @@ function decisionSeeds(payload: Snapshot): DecisionSeed[] {
 export async function ensureSeed() {
   const latest = await sql<{ payload: unknown }>("select payload from snapshots order by id desc limit 1");
   const current = latest[0] ? asObject<Snapshot>(latest[0].payload) : null;
-  if (!current || current.version !== "v4") {
-    await sql("insert into snapshots (origen, payload) values ($1, $2::jsonb)", ["seed-v4-2026-12-19", JSON.stringify(seed)]);
+  const pipeline = Array.isArray(current?.pipeline_propiedades) ? current.pipeline_propiedades : [];
+  const missingChecks = pipeline.length > 0 && !pipeline.some((row) => row && typeof row === "object" && "etapas" in row);
+  if (!current || current.version !== "v4" || current.seedRevision !== "v4.1" || missingChecks) {
+    await sql("insert into snapshots (origen, payload) values ($1, $2::jsonb)", ["seed-v4.1-2026-12-19", JSON.stringify(seed)]);
   }
 
   for (const item of decisionSeeds(seed)) {

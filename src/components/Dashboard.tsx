@@ -56,6 +56,21 @@ function mark(value: string) {
   return "—";
 }
 
+function stageOf(row: Record<string, unknown>, key: "voucher" | "aprob_ads") {
+  const etapas = row.etapas as Record<string, string> | undefined;
+  return etapas?.[key] || "pendiente";
+}
+
+function safeHref(url: string) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.toString();
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 type Decision = {
   id: string;
   propiedad: string;
@@ -199,10 +214,7 @@ export function Dashboard() {
       <header className="top">
         <div className="brandline">
           <img src={logo} alt="GCN" />
-          <div>
-            <p className="kicker">Global CEO Net · Gerencia</p>
-            <h1>Dashboard General de Gerencia</h1>
-          </div>
+          <h1>Dashboard Directivo</h1>
         </div>
         <div className="ticker" aria-label="Métricas clave">
           <span>Captaciones {n(data.kpis.todas.mes.captaciones)}</span>
@@ -223,7 +235,8 @@ export function Dashboard() {
       <nav className="tabs">
         {TABS.map((item) => (
           <button key={item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}>
-            {item.label}
+            <span>{item.label}</span>
+            {item.id === "decisiones" ? <em className="tab-badge">{pendientes}</em> : null}
           </button>
         ))}
       </nav>
@@ -527,6 +540,8 @@ function Pipeline({ rows, agentes }: { rows: Array<Record<string, unknown>>; age
     if (kpi === "video" && !row.faltaVideo) return false;
     if (kpi === "portal" && !row.faltaPortal) return false;
     if (kpi === "pauta" && !row.sinPauta) return false;
+    if (kpi === "voucher" && !row.faltaVoucher) return false;
+    if (kpi === "aprob" && !row.esperaAprob) return false;
     if (agente !== "todos" && row.agente !== agente) return false;
     if (q && !`${row.propiedad} ${row.pazos} ${row.distrito} ${row.agente}`.toLowerCase().includes(q.toLowerCase())) return false;
     return true;
@@ -539,6 +554,8 @@ function Pipeline({ rows, agentes }: { rows: Array<Record<string, unknown>>; age
         <button onClick={() => setKpi(kpi === "video" ? "" : "video")}>Falta video o creativos · {count("faltaVideo")}</button>
         <button onClick={() => setKpi(kpi === "portal" ? "" : "portal")}>Falta portal · {count("faltaPortal")}</button>
         <button onClick={() => setKpi(kpi === "pauta" ? "" : "pauta")}>Sin pauta / 0 leads · {count("sinPauta")}</button>
+        <button onClick={() => setKpi(kpi === "voucher" ? "" : "voucher")}>Falta voucher · {count("faltaVoucher")}</button>
+        <button onClick={() => setKpi(kpi === "aprob" ? "" : "aprob")}>Esperando aprob. ads · {count("esperaAprob")}</button>
       </div>
       <div className="filters">
         <input placeholder="Buscar propiedad" value={q} onChange={(event) => setQ(event.target.value)} />
@@ -549,7 +566,7 @@ function Pipeline({ rows, agentes }: { rows: Array<Record<string, unknown>>; age
       </div>
       <table className="pipe">
         <thead>
-          <tr><th>Propiedad</th><th>Pazos</th><th>Grabación</th><th>Video</th><th>Creativos</th><th>Portales</th><th>Meta Ads</th><th></th></tr>
+          <tr><th>Propiedad</th><th>Pazos</th><th>Grabación</th><th>Video</th><th>Creativos</th><th>Portales</th><th>Meta Ads</th><th>Voucher</th><th>Aprob. Ads</th><th>Estado</th></tr>
         </thead>
         <tbody>
           {filtered.map((row) => {
@@ -579,14 +596,19 @@ function FragmentRow({ row, portales, open, onToggle }: { row: Record<string, un
         <td className={String(row.creativos)}>{mark(String(row.creativos))}</td>
         <td className="ports">{(["U", "A", "P", "M"] as const).map((key) => <i key={key} className={portales?.[key] ? "on" : ""}>{key}</i>)}</td>
         <td className={String(row.meta)}>{mark(String(row.meta))}</td>
-        <td>{String(row.siguiente)}</td>
+        <td className={stageOf(row, "voucher")} title={String(row.voucherTip || "")}>{mark(stageOf(row, "voucher"))}</td>
+        <td className={stageOf(row, "aprob_ads")} title={String(row.aprobTip || "")}>{mark(stageOf(row, "aprob_ads"))}</td>
+        <td className="focus">{String(row.siguiente)}</td>
       </tr>
       {open ? (
         <tr className="detail">
-          <td colSpan={8}>
+          <td colSpan={10}>
             Pazos {String(row.pazos || "—")} · {row.dias == null ? "sin fecha de etapa" : `${row.dias} días en proceso`} · {String(row.etapa)} · falta: {String(row.siguiente)}
             {Array.isArray(row.links) && row.links.length ? (
-              <span> · {(row.links as Array<{ portal: string; url: string }>).slice(0, 4).map((link) => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.portal || "Portal"}</a>)}</span>
+              <span> · {(row.links as Array<{ portal: string; url: string }>).slice(0, 4).map((link) => {
+                const href = safeHref(link.url);
+                return href ? <a key={href} href={href} target="_blank" rel="noreferrer">{link.portal || "Portal"}</a> : null;
+              })}</span>
             ) : null}
           </td>
         </tr>

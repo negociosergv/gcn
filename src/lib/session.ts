@@ -22,8 +22,12 @@ function digest(value: string) {
 
 export function passwordMatches(provided: string) {
   const expected = dashboardPassword();
-  if (!expected || !provided) return false;
+  if (!expected || !provided || provided.length > 200) return false;
   return timingSafeEqual(digest(provided), digest(expected));
+}
+
+function passwordStamp() {
+  return createHash("sha256").update(dashboardPassword()).digest("base64url").slice(0, 22);
 }
 
 function readCookie(request: Request, name: string) {
@@ -46,17 +50,19 @@ export function loginGateCookie(id: string) {
   return `${LOGIN_GATE_COOKIE}=${id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400${secure ? "; Secure" : ""}`;
 }
 
-export async function loginBlocked(gateId: string) {
+export function loginClientKey(request: Request, gateId: string) {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",").map((part) => part.trim()).filter(Boolean) ?? [];
+  const ip = forwarded.at(-1) || request.headers.get("x-real-ip")?.trim() || "";
+  return ip ? `ip:${ip}` : `gate:${gateId}`;
+}
+
+export async function loginBlocked(clientKey: string) {
   const since = new Date(Date.now() - LOGIN_WINDOW_MS).toISOString();
   const rows = await sql<{ n: string }>(
     "select count(*)::text as n from login_attempts where gate_id = $1 and attempted_at >= $2::timestamptz",
-    [gateId, since],
+    [clientKey, since],
   );
-  const globalRows = await sql<{ n: string }>(
-    "select count(*)::text as n from login_attempts where attempted_at >= $1::timestamptz",
-    [since],
-  );
-  return Number(rows[0]?.n ?? 0) >= LOGIN_MAX_FAILURES || Number(globalRows[0]?.n ?? 0) >= 40;
+  return Number(rows[0]?.n ?? 0) >= LOGIN_MAX_FAILURES;
 }
 
 export async function recordLoginFailure(gateId: string) {
@@ -95,12 +101,13 @@ export async function hasDashboardSession(request: Request) {
 export async function sessionTokenValid(token: string | undefined) {
   if (!token) return false;
   const parts = token.split(".");
-  if (parts.length !== 3 || parts[0] !== "v1") return false;
+  if (parts.length !== 4 || parts[0] !== "v2") return false;
   const expires = Number(parts[1]);
   if (!Number.isFinite(expires) || expires * 1000 < Date.now()) return false;
-  const payload = `${parts[0]}.${parts[1]}`;
+  if (!dashboardPassword() || parts[2] !== passwordStamp()) return false;
+  const payload = `${parts[0]}.${parts[1]}.${parts[2]}`;
   const expected = sign(await signingSecret(), payload);
-  const a = Buffer.from(parts[2]);
+  const a = Buffer.from(parts[3]);
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
@@ -108,7 +115,7 @@ export async function sessionTokenValid(token: string | undefined) {
 
 export async function createSessionCookie() {
   const expires = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE;
-  const payload = `v1.${expires}`;
+  const payload = `v2.${expires}.${passwordStamp()}`;
   const token = `${payload}.${sign(await signingSecret(), payload)}`;
   const secure = process.env.NODE_ENV === "production" || (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}${secure ? "; Secure" : ""}`;

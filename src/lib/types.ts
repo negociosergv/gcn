@@ -21,6 +21,7 @@ export type DecisionSeed = {
 
 export type Snapshot = {
   version?: string;
+  seedRevision?: string;
   generado?: string;
   meta?: {
     corte?: string;

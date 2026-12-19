@@ -3923,13 +3923,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausada · motivo por confirm",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 85.4,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748180343",
@@ -3956,13 +3964,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 66.06,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748180345",
@@ -3995,7 +4011,15 @@
       "sinPauta": false,
       "gastoMeta": 96.14,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748180347",
@@ -4022,13 +4046,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 238.66,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748180349",
@@ -4055,13 +4087,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 123.09,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748180350",
@@ -4094,7 +4134,15 @@
       "sinPauta": false,
       "gastoMeta": 157.22,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748180369",
@@ -4121,13 +4169,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 158.96,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748180370",
@@ -4154,13 +4210,21 @@
       },
       "portalesEstado": "",
       "meta": "ok",
-      "siguiente": "Falta creativos",
+      "siguiente": "Falta video",
       "faltaVideo": true,
       "faltaPortal": true,
       "sinPauta": false,
       "gastoMeta": 270.09,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748180371",
@@ -4187,13 +4251,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 151.7,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748180372",
@@ -4226,7 +4298,15 @@
       "sinPauta": false,
       "gastoMeta": 155.63,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748207583",
@@ -4253,13 +4333,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 247.51,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748207587",
@@ -4286,13 +4374,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Falta creativos",
+      "siguiente": "Falta video",
       "faltaVideo": true,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 127.99,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748207588",
@@ -4319,13 +4415,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 133.87,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748207592",
@@ -4358,7 +4462,15 @@
       "sinPauta": false,
       "gastoMeta": 812.61,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748207594",
@@ -4391,7 +4503,15 @@
       "sinPauta": false,
       "gastoMeta": 577.97,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748207595",
@@ -4418,13 +4538,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 429.86,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748207596",
@@ -4457,7 +4585,15 @@
       "sinPauta": false,
       "gastoMeta": 203.61,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748207597",
@@ -4484,13 +4620,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 236.49,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748207598",
@@ -4517,13 +4661,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 145.25,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748207599",
@@ -4556,7 +4708,15 @@
       "sinPauta": false,
       "gastoMeta": 76.9,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748250025",
@@ -4589,7 +4749,15 @@
       "sinPauta": true,
       "gastoMeta": 140.26,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748250029",
@@ -4616,13 +4784,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 357.26,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250030",
@@ -4649,13 +4825,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 361.23,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250031",
@@ -4682,13 +4866,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausada · motivo por confirm",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 287.51,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250032",
@@ -4715,13 +4907,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 472.34,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250033",
@@ -4748,13 +4948,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 334.12,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250035",
@@ -4781,13 +4989,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 439.84,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250037",
@@ -4814,13 +5030,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 442.42,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250039",
@@ -4847,13 +5071,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 504.18,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250041",
@@ -4880,13 +5112,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 754.4,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250042",
@@ -4919,7 +5159,15 @@
       "sinPauta": false,
       "gastoMeta": 168.75,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250043",
@@ -4952,7 +5200,15 @@
       "sinPauta": false,
       "gastoMeta": 168.7,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250071",
@@ -4985,7 +5241,15 @@
       "sinPauta": false,
       "gastoMeta": 179.46,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250072",
@@ -5012,13 +5276,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 215.0,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250073",
@@ -5051,7 +5323,15 @@
       "sinPauta": false,
       "gastoMeta": 252.48,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198521",
@@ -5078,13 +5358,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Reservada",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 237.77,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198523",
@@ -5117,7 +5405,15 @@
       "sinPauta": false,
       "gastoMeta": 294.16,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198525",
@@ -5150,7 +5446,15 @@
       "sinPauta": false,
       "gastoMeta": 281.3,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198526",
@@ -5183,7 +5487,15 @@
       "sinPauta": false,
       "gastoMeta": 569.22,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748213884",
@@ -5216,7 +5528,15 @@
       "sinPauta": true,
       "gastoMeta": 49.22,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13748213886",
@@ -5249,7 +5569,15 @@
       "sinPauta": true,
       "gastoMeta": 25.23,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748198575",
@@ -5282,7 +5610,15 @@
       "sinPauta": false,
       "gastoMeta": 152.75,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198579",
@@ -5315,7 +5651,15 @@
       "sinPauta": true,
       "gastoMeta": 53.41,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13748214194",
@@ -5348,7 +5692,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748214195",
@@ -5381,7 +5733,15 @@
       "sinPauta": true,
       "gastoMeta": 81.65,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13748214197",
@@ -5414,7 +5774,15 @@
       "sinPauta": false,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748214198",
@@ -5447,7 +5815,15 @@
       "sinPauta": true,
       "gastoMeta": 76.69,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748214046",
@@ -5480,7 +5856,15 @@
       "sinPauta": true,
       "gastoMeta": 76.7,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748214048",
@@ -5513,7 +5897,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748214049",
@@ -5546,7 +5938,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198847",
@@ -5579,7 +5979,15 @@
       "sinPauta": true,
       "gastoMeta": 39.97,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13748198851",
@@ -5612,7 +6020,15 @@
       "sinPauta": true,
       "gastoMeta": 38.21,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748198853",
@@ -5645,7 +6061,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198855",
@@ -5678,7 +6102,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250100",
@@ -5711,7 +6143,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748250101",
@@ -5744,7 +6184,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748233623",
@@ -5771,13 +6219,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 88.72,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748233624",
@@ -5804,13 +6260,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 124.52,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748227884",
@@ -5837,13 +6301,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 112.91,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748227887",
@@ -5870,13 +6342,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 125.68,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748227889",
@@ -5909,7 +6389,15 @@
       "sinPauta": true,
       "gastoMeta": 185.22,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748227890",
@@ -5942,7 +6430,15 @@
       "sinPauta": true,
       "gastoMeta": 110.3,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13748227488",
@@ -5969,13 +6465,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 235.43,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748227489",
@@ -6002,13 +6506,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 323.23,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748227490",
@@ -6035,13 +6547,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 387.41,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748218091",
@@ -6068,13 +6588,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 530.79,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748218094",
@@ -6107,7 +6635,15 @@
       "sinPauta": false,
       "gastoMeta": 305.02,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748233864",
@@ -6134,13 +6670,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 277.12,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218149",
@@ -6167,13 +6711,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 397.44,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218183",
@@ -6200,13 +6752,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 495.7,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250026",
@@ -6233,13 +6793,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 276.58,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250028",
@@ -6266,13 +6834,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Activa",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": false,
       "gastoMeta": 321.33,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748198524",
@@ -6305,7 +6881,15 @@
       "sinPauta": false,
       "gastoMeta": 296.71,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198228",
@@ -6332,13 +6916,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 174.78,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748198276",
@@ -6371,7 +6963,15 @@
       "sinPauta": true,
       "gastoMeta": 130.89,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748233607",
@@ -6398,13 +6998,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 239.79,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748227883",
@@ -6437,7 +7045,15 @@
       "sinPauta": false,
       "gastoMeta": 101.22,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748227888",
@@ -6464,13 +7080,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Pausado por solicitud",
+      "siguiente": "Voucher OK · listo",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 19.77,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748218098",
@@ -6497,13 +7121,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 51.96,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748233867",
@@ -6536,7 +7168,15 @@
       "sinPauta": true,
       "gastoMeta": 105.48,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748233865",
@@ -6569,7 +7209,15 @@
       "sinPauta": true,
       "gastoMeta": 67.18,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748233866",
@@ -6602,7 +7250,15 @@
       "sinPauta": false,
       "gastoMeta": 234.24,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748233868",
@@ -6635,7 +7291,15 @@
       "sinPauta": true,
       "gastoMeta": 187.87,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13748233869",
@@ -6662,13 +7326,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 221.61,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748233870",
@@ -6701,7 +7373,15 @@
       "sinPauta": true,
       "gastoMeta": 420.4,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748233962",
@@ -6728,13 +7408,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 251.49,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218151",
@@ -6761,13 +7449,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 252.66,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218153",
@@ -6794,13 +7490,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 216.0,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218177",
@@ -6827,13 +7531,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 395.36,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218180",
@@ -6860,13 +7572,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Campaña finalizada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 286.45,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250024",
@@ -6899,7 +7619,15 @@
       "sinPauta": true,
       "gastoMeta": 135.35,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250034",
@@ -6932,7 +7660,15 @@
       "sinPauta": false,
       "gastoMeta": 170.69,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13757022920",
@@ -6965,7 +7701,15 @@
       "sinPauta": true,
       "gastoMeta": 47.6,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13757222726",
@@ -6998,7 +7742,15 @@
       "sinPauta": false,
       "gastoMeta": 14.04,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13766994418",
@@ -7031,7 +7783,15 @@
       "sinPauta": false,
       "gastoMeta": 8.25,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13767017163",
@@ -7064,7 +7824,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13766976456",
@@ -7097,7 +7865,15 @@
       "sinPauta": true,
       "gastoMeta": 21.5,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": true
     },
     {
       "id": "13772131061",
@@ -7130,7 +7906,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13775949456",
@@ -7163,7 +7947,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13776072063",
@@ -7196,7 +7988,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13776179888",
@@ -7229,7 +8029,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13784889244",
@@ -7262,7 +8070,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13789082575",
@@ -7295,7 +8111,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13791183143",
@@ -7328,7 +8152,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13791582192",
@@ -7361,7 +8193,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13791733869",
@@ -7394,7 +8234,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13791761936",
@@ -7427,7 +8275,15 @@
       "sinPauta": true,
       "gastoMeta": 712.35,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "curso"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "En espera de aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": true
     },
     {
       "id": "13791993122",
@@ -7460,7 +8316,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13791988364",
@@ -7493,7 +8357,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13792177476",
@@ -7526,7 +8398,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13821690100",
@@ -7559,7 +8439,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher pagado",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13834127308",
@@ -7592,7 +8480,15 @@
       "sinPauta": true,
       "gastoMeta": null,
       "links": [],
-      "grupo": "Propiedades"
+      "grupo": "Propiedades",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748682583",
@@ -7625,7 +8521,15 @@
       "sinPauta": true,
       "gastoMeta": 50.46,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748682584",
@@ -7652,13 +8556,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Falta creativos",
+      "siguiente": "Falta video",
       "faltaVideo": true,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 315.61,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748682585",
@@ -7691,7 +8603,15 @@
       "sinPauta": true,
       "gastoMeta": 0.0,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748682586",
@@ -7718,13 +8638,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Vendida",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 525.87,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748682587",
@@ -7757,7 +8685,15 @@
       "sinPauta": true,
       "gastoMeta": 5.74,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "ok",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "PS · no requiere voucher",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748682588",
@@ -7784,13 +8720,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Vendida",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 494.44,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748682589",
@@ -7817,13 +8761,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Fuera de venta",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 1201.67,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748682590",
@@ -7856,7 +8808,15 @@
       "sinPauta": true,
       "gastoMeta": 99.12,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "pendiente",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Voucher aún no aplica",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": false,
+      "esperaAprob": false
     },
     {
       "id": "13748198225",
@@ -7883,13 +8843,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Reservada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 93.21,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748233608",
@@ -7916,13 +8884,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Reservada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 490.42,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748198226",
@@ -7949,13 +8925,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Reservada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 60.31,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748198280",
@@ -7982,13 +8966,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Reservada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 118.66,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218173",
@@ -8015,13 +9007,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Reservada",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 279.05,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "ok"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Piezas aprobadas",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748218095",
@@ -8048,13 +9048,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Fuera de venta",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 1576.91,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250104",
@@ -8087,7 +9095,15 @@
       "sinPauta": true,
       "gastoMeta": 102.71,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": false
     },
     {
       "id": "13748250036",
@@ -8114,13 +9130,21 @@
       },
       "portalesEstado": "Publicado",
       "meta": "ok",
-      "siguiente": "Fuera de venta",
+      "siguiente": "Falta voucher",
       "faltaVideo": false,
       "faltaPortal": false,
       "sinPauta": true,
       "gastoMeta": 573.69,
       "links": [],
-      "grupo": "Cerradas / fuera de venta"
+      "grupo": "Cerradas / fuera de venta",
+      "etapas": {
+        "voucher": "curso",
+        "aprob_ads": "pendiente"
+      },
+      "voucherTip": "Falta voucher por pagar",
+      "aprobTip": "Aún no llega a aprobación",
+      "faltaVoucher": true,
+      "esperaAprob": false
     }
   ],
   "equipo_humano": [
@@ -8371,5 +9395,6 @@
       }
     }
   ],
-  "assets": {}
+  "assets": {},
+  "seedRevision": "v4.1"
 }
