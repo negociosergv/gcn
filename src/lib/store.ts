@@ -1,9 +1,9 @@
-import seedJson from "../data/seed.json";
-import v3 from "../data/v5/v3.json";
+import seedJson from "../data/v7/snapshot.json";
+import v3 from "../data/v7/v3.json";
 import { sql } from "./db";
 import type { DecisionSeed, Snapshot } from "./types";
 
-const seed = seedJson as Snapshot;
+const seed = seedJson as unknown as Snapshot;
 
 function asObject<T>(value: unknown): T {
   if (typeof value === "string") return JSON.parse(value) as T;
@@ -34,8 +34,8 @@ export async function ensureSeed() {
   const current = latest[0] ? asObject<Snapshot>(latest[0].payload) : null;
   const pipeline = Array.isArray(current?.pipeline_propiedades) ? current.pipeline_propiedades : [];
   const missingChecks = pipeline.length > 0 && !pipeline.some((row) => row && typeof row === "object" && "etapas" in row);
-  if (!current || current.version !== "v4" || current.seedRevision !== "v4.1" || missingChecks) {
-    await sql("insert into snapshots (origen, payload) values ($1, $2::jsonb)", ["seed-v4.1-2026-12-19", JSON.stringify(seed)]);
+  if (!current || current.version !== "v7" || missingChecks) {
+    await sql("insert into snapshots (origen, payload) values ($1, $2::jsonb)", ["seed-v7-2026-12-19", JSON.stringify(seed)]);
   }
 
   for (const item of decisionSeeds(seed)) {
@@ -240,7 +240,7 @@ export async function resolveTraba(id: string, director: string, comentario: str
 export function looksLikeSeed(value: unknown): value is Snapshot {
   if (!value || typeof value !== "object") return false;
   const seedValue = value as Snapshot;
-  if (seedValue.version === "v4") {
+  if (seedValue.version === "v7" || seedValue.version === "v4") {
     return Boolean(seedValue.meta_ads && seedValue.pipeline_propiedades && seedValue.decisiones_v3 && seedValue.pazos);
   }
   return Boolean(seedValue.pazos?.lima && seedValue.pazos?.arequipa && seedValue.monday && seedValue.meta);

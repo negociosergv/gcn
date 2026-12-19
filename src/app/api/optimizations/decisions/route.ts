@@ -107,20 +107,23 @@ export async function POST(request: Request) {
     if (!reopened) return json({ error: "No se encontró esa propuesta." }, 404);
     return json({ ok: true, decisiones: await listOptimizaciones() });
   }
-  if (status === "approved" && !customDecision && selected !== "A" && selected !== "B" && selected !== "C") {
-    return json({ error: "Elige A, B, C o escribe una decisión personalizada." }, 400);
+  if (status === "approved" && selected === "D" && !customDecision) {
+    return json({ error: "Escribe la decisión personalizada de la opción D." }, 400);
   }
-  if (selected && selected !== "A" && selected !== "B" && selected !== "C") {
-    return json({ error: "La opción debe ser A, B o C." }, 400);
+  if (status === "approved" && !customDecision && selected !== "A" && selected !== "B" && selected !== "C" && selected !== "D") {
+    return json({ error: "Elige A, B, C o D, o escribe una decisión personalizada." }, 400);
+  }
+  if (selected && selected !== "A" && selected !== "B" && selected !== "C" && selected !== "D") {
+    return json({ error: "La opción debe ser A, B, C o D." }, 400);
   }
 
   const saved = await recordDecision({
     optimizacionId,
     director,
     accion: status === "approved" ? "aprobar" : "descartar",
-    opcion: customDecision ? null : selected || null,
+    opcion: selected === "D" ? "D" : customDecision ? null : selected || null,
     comentario,
-    customDecision,
+    customDecision: selected === "D" || customDecision ? customDecision : null,
     status,
   });
   if (!saved) return json({ error: "No se encontró esa propuesta." }, 404);

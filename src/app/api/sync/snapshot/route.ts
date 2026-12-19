@@ -1,6 +1,7 @@
 import { syncAuthorized, syncTokenConfigured, json } from "@/lib/auth";
 import { readJsonLimited } from "@/lib/http";
 import { looksLikeSeed, saveSnapshot } from "@/lib/store";
+import { validateSnapshot } from "@/lib/validate-snapshot";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,11 @@ export async function POST(request: Request) {
   const body = parsed.value;
   const payload = body && typeof body === "object" && "payload" in body ? (body as { payload: unknown }).payload : body;
   if (!looksLikeSeed(payload)) {
-    return json({ error: "El snapshot no tiene el formato v1 o v4 esperado." }, 400);
+    return json({ error: "El snapshot no tiene el formato v7 esperado." }, 400);
+  }
+  if ((payload as { version?: string }).version === "v7") {
+    const errors = validateSnapshot(payload);
+    if (errors.length) return json({ error: "El snapshot no pasó los candados de validación.", detalles: errors }, 400);
   }
   const origen =
     body && typeof body === "object" && typeof (body as { origen?: unknown }).origen === "string"
