@@ -216,13 +216,6 @@ export function Dashboard() {
           <img src={logo} alt="GCN" />
           <h1>Dashboard Directivo</h1>
         </div>
-        <div className="ticker" aria-label="Métricas clave">
-          <span>Captaciones {n(data.kpis.todas.mes.captaciones)}</span>
-          <span>Leads ventas {n(data.kpis.todas.mes.leadsVentas)}</span>
-          <span>Meta PEN {money(Number(data.meta_ads.pen.mes), "PEN")}</span>
-          <span>Meta USD {money(Number(data.meta_ads.usd.mes), "USD")}</span>
-          <span>Campañas {n(data.monday.campanasActivas)} activas</span>
-        </div>
         <div className="top-actions">
           <time>{clock} · Lima UTC-5</time>
           <button className="ghost" onClick={() => setDrawer(true)}>Decisiones ({pendientes})</button>
@@ -231,6 +224,17 @@ export function Dashboard() {
           </button>
         </div>
       </header>
+      <div className="ticker" aria-label="Métricas clave">
+        <span>Captaciones {n(data.kpis.todas.mes.captaciones)}</span>
+        <i>·</i>
+        <span>Leads ventas {n(data.kpis.todas.mes.leadsVentas)}</span>
+        <i>·</i>
+        <span>Meta PEN {money(Number(data.meta_ads.pen.mes), "PEN")}</span>
+        <i>·</i>
+        <span>Meta USD {money(Number(data.meta_ads.usd.mes), "USD")}</span>
+        <i>·</i>
+        <span>Campañas {n(data.monday.campanasActivas)} activas</span>
+      </div>
 
       <nav className="tabs">
         {TABS.map((item) => (
@@ -323,12 +327,16 @@ function Gerencia(props: {
     <main className="stack">
       <div className="filters">
         <Seg value={props.periodo} onChange={props.setPeriodo} options={[["mes", "Mes"], ["trimestre", "Trimestre"], ["anio", "Año"], ["personalizado", "Personalizado"]]} />
-        <select value={props.agente} onChange={(event) => props.setAgente(event.target.value)}>
-          <option value="todos">Agente</option>
-          {data.agentes.map((name) => <option key={name}>{name}</option>)}
-        </select>
-        <Seg value={props.tipo} onChange={props.setTipo} options={[["Todos", "Todos"], ["Agente", "Agente"], ["PS", "PS"]]} />
-        <Seg value={props.sede} onChange={props.setSede} options={[["todas", "Todas"], ["lima", "Lima"], ["arequipa", "Arequipa"]]} />
+        <div className="filter-right">
+          <select className="agent-select" value={props.agente} onChange={(event) => props.setAgente(event.target.value)}>
+            <option value="todos">Agente</option>
+            {data.agentes.map((name) => <option key={name}>{name}</option>)}
+          </select>
+          <span className="filter-sep" />
+          <Seg value={props.tipo} onChange={props.setTipo} options={[["Todos", "Todos"], ["Agente", "Agente"], ["PS", "PS"]]} />
+          <span className="filter-sep" />
+          <Seg value={props.sede} onChange={props.setSede} options={[["todas", "Todas"], ["lima", "Lima"], ["arequipa", "Arequipa"]]} />
+        </div>
       </div>
       {props.periodo === "personalizado" ? (
         <div className="filters">
@@ -350,8 +358,10 @@ function Gerencia(props: {
           <Seg value={props.serie} onChange={props.setSerie} options={SERIES.map((item) => [item.id, item.label])} />
         </div>
         <div className="chart">
+          <div className="chart-grid" aria-hidden="true"><i /><i /><i /><i /></div>
           {props.puntos.map((row) => (
             <div className="col" key={String(row.fecha)} title={`${row.fecha}: ${row[props.serie]}`}>
+              <em>{n(Number(row[props.serie] || 0))}</em>
               <b style={{ height: `${(Number(row[props.serie] || 0) / max) * 100}%` }} />
               <span>{String(row.fecha).slice(8)}</span>
             </div>
