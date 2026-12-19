@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { hasDashboardSession } from "./session";
+import { hasDashboardSession, passwordConfigured, passwordMatches } from "./session";
 
 export async function requireViewer(request: Request) {
   if (await hasDashboardSession(request)) return true;
@@ -7,21 +7,28 @@ export async function requireViewer(request: Request) {
 }
 
 export function syncTokenConfigured() {
-  return (process.env.GCN_SYNC_TOKEN?.trim() ?? "") !== "";
+  return (process.env.GCN_SYNC_TOKEN?.trim() ?? "") !== "" || passwordConfigured();
 }
 
-export function syncAuthorized(request: Request) {
+function syncTokenMatches(provided: string) {
   const expected = process.env.GCN_SYNC_TOKEN?.trim() ?? "";
-  if (!expected) return false;
-  const header = request.headers.get("authorization") ?? "";
-  const bearer = header.toLowerCase().startsWith("bearer ") ? header.slice(7).trim() : "";
-  const alternate = request.headers.get("x-gcn-sync-token")?.trim() ?? "";
-  const provided = bearer || alternate;
-  if (!provided) return false;
+  if (!expected || !provided) return false;
   const a = Buffer.from(provided);
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
+}
+
+export function syncAuthorized(request: Request) {
+  const header = request.headers.get("authorization") ?? "";
+  const bearer = header.toLowerCase().startsWith("bearer ") ? header.slice(7).trim() : "";
+  const syncToken = request.headers.get("x-gcn-sync-token")?.trim() ?? "";
+  const syncPassword = request.headers.get("x-gcn-sync-password")?.trim() ?? "";
+  if (bearer && syncTokenMatches(bearer)) return true;
+  if (syncToken && syncTokenMatches(syncToken)) return true;
+  if (syncPassword && passwordMatches(syncPassword)) return true;
+  if (bearer && passwordMatches(bearer)) return true;
+  return false;
 }
 
 export function json(data: unknown, status = 200) {

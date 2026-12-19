@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!syncTokenConfigured()) {
-    return json({ error: "El token de sincronización aún no está configurado." }, 503);
+    return json({ error: "La sincronización aún no está configurada." }, 503);
   }
   if (!syncAuthorized(request)) {
     return json({ error: "No autorizado." }, 401);
