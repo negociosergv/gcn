@@ -11,6 +11,8 @@ type V7Payload = {
   v3: unknown;
   v4: unknown;
   v6: unknown;
+  syncedAtLabel?: string;
+  generado?: string | null;
 };
 
 declare global {
@@ -73,6 +75,14 @@ export function Dashboard() {
       });
       if (cancelled) return;
       window.__gcnBootCore?.();
+      const stamp = payload.syncedAtLabel || payload.generado;
+      const clock = document.querySelector(".clockbox small");
+      if (clock && stamp && !clock.querySelector("[data-sync-stamp]")) {
+        const mark = document.createElement("span");
+        mark.dataset.syncStamp = "1";
+        mark.textContent = ` · Datos ${stamp}`;
+        clock.appendChild(mark);
+      }
 
       const tablero = await fetch("/api/tablero", { cache: "no-store" });
       if (tablero.ok) {

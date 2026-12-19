@@ -76,21 +76,65 @@ function v5DecisionSeeds(): DecisionSeed[] {
   });
 }
 
-export async function currentSeed(): Promise<{ seed: Snapshot; recibidoEn: string; origen: string }> {
+export type StoredSnapshot = {
+  id: number;
+  seed: Snapshot;
+  recibidoEn: string;
+  origen: string;
+};
+
+const BUNDLE_KEYS = ["_v7_bundle", "bundle", "v7_bundle"] as const;
+
+export function stripSnapshotInternals(payload: Snapshot): Snapshot {
+  const clean = { ...payload };
+  for (const key of BUNDLE_KEYS) delete clean[key];
+  return clean;
+}
+
+export function readStoredBundle(payload: Snapshot): Record<string, unknown> | null {
+  for (const key of BUNDLE_KEYS) {
+    const value = payload[key];
+    if (value && typeof value === "object" && !Array.isArray(value)) return value as Record<string, unknown>;
+  }
+  return null;
+}
+
+export async function currentSeed(): Promise<StoredSnapshot> {
   await ensureSeed();
-  const rows = await sql<{ payload: unknown; recibido_en: string; origen: string }>(
-    "select payload, recibido_en, origen from snapshots order by id desc limit 1",
+  const rows = await sql<{ id: number; payload: unknown; recibido_en: string; origen: string }>(
+    "select id, payload, recibido_en, origen from snapshots order by id desc limit 1",
   );
   const row = rows[0];
   return {
-    seed: asObject<Snapshot>(row.payload),
+    id: row.id,
+    seed: stripSnapshotInternals(asObject<Snapshot>(row.payload)),
     recibidoEn: row.recibido_en,
     origen: row.origen,
   };
 }
 
-export async function saveSnapshot(payload: Snapshot, origen: string) {
-  await sql("insert into snapshots (origen, payload) values ($1, $2::jsonb)", [origen, JSON.stringify(payload)]);
+export async function currentStoredSnapshot(): Promise<StoredSnapshot & { raw: Snapshot }> {
+  await ensureSeed();
+  const rows = await sql<{ id: number; payload: unknown; recibido_en: string; origen: string }>(
+    "select id, payload, recibido_en, origen from snapshots order by id desc limit 1",
+  );
+  const row = rows[0];
+  const raw = asObject<Snapshot>(row.payload);
+  return {
+    id: row.id,
+    raw,
+    seed: stripSnapshotInternals(raw),
+    recibidoEn: row.recibido_en,
+    origen: row.origen,
+  };
+}
+
+export async function saveSnapshot(payload: Snapshot, origen: string, bundle?: Record<string, unknown> | null) {
+  const stored = bundle ? { ...stripSnapshotInternals(payload), _v7_bundle: bundle } : stripSnapshotInternals(payload);
+  const rows = await sql<{ id: number; recibido_en: string }>(
+    "insert into snapshots (origen, payload) values ($1, $2::jsonb) returning id, recibido_en",
+    [origen, JSON.stringify(stored)],
+  );
   for (const item of decisionSeeds(payload)) {
     await sql(
       `insert into optimizaciones (id, payload, estado)
@@ -99,6 +143,7 @@ export async function saveSnapshot(payload: Snapshot, origen: string) {
       [item.id, JSON.stringify(item)],
     );
   }
+  return rows[0];
 }
 
 export async function listOptimizaciones() {
