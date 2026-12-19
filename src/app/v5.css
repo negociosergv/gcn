@@ -741,3 +741,31 @@ body.sb-collapsed .sb-nav button:hover::after, body.sb-collapsed .sb-nav button:
 .pipe-row td:first-child{max-width:280px}
 .p-name{max-width:215px}
 
+/* Menú lateral flotante, separado de los bordes de la pantalla */
+.layout{align-items:flex-start; gap:14px; padding:16px 0 16px 16px; min-height:calc(100vh - var(--chrome-h, 96px))}
+.main{padding:0 24px 24px}
+.sidebar{
+  flex:0 0 224px;
+  width:224px;
+  margin:0;
+  border:1px solid var(--line2);
+  border-radius:16px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  overflow:visible;
+  position:sticky;
+  top:16px;
+  align-self:flex-start;
+  height:calc(100vh - var(--chrome-h, 96px) - 32px);
+  max-height:calc(100vh - 32px);
+  z-index:20;
+}
+body.sb-collapsed .sidebar{flex-basis:60px; width:60px}
+.sb-nav, .sb-nav button, .sb-ico{overflow:visible}
+.sb-badge-mini{box-shadow:0 0 0 2px var(--card-solid)}
+[data-theme="light"] .sidebar{box-shadow:0 10px 30px rgba(15,27,58,.08)}
+@media (max-width:900px){
+  .layout{padding:12px 0 12px 12px; gap:10px}
+  .sidebar{top:12px; height:calc(100vh - var(--chrome-h, 96px) - 24px)}
+}
+

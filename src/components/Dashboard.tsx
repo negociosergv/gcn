@@ -24,6 +24,19 @@ declare global {
   }
 }
 
+function syncSidebarChrome() {
+  const apply = () => {
+    const ticker = document.querySelector(".ticker");
+    const topbar = document.querySelector(".topbar");
+    const chrome = (ticker?.getBoundingClientRect().height ?? 0) + (topbar?.getBoundingClientRect().height ?? 0);
+    const remaining = Math.max(0, chrome - window.scrollY);
+    document.documentElement.style.setProperty("--chrome-h", `${remaining}px`);
+  };
+  apply();
+  window.addEventListener("scroll", apply, { passive: true });
+  window.addEventListener("resize", apply);
+}
+
 export function Dashboard() {
   const [error, setError] = useState("");
 
@@ -68,6 +81,7 @@ export function Dashboard() {
       });
       if (cancelled) return;
       window.__gcnBootCore?.();
+      syncSidebarChrome();
 
       const tablero = await fetch("/api/tablero", { cache: "no-store" });
       if (tablero.ok) {
