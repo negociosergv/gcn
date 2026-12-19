@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Tablero General de Gerencia · GCN",
+  description: "Tablero ejecutivo de Gerencia de Global CEO Net. Corte comercial y de pauta para Lima y Arequipa.",
+  icons: { icon: "/favicon.png" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es-PE">
+      <body>{children}</body>
+    </html>
+  );
+}

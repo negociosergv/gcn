@@ -1,0 +1,1452 @@
+{
+  "meta": {
+    "generado": "18-dic-2026 ~23:55 hora de Lima",
+    "fuentePazos": "Export completo de Pazos (request_data_export) GCN generado 2026-12-19T04:36:28Z = 18-dic 23:36 Lima; GCN Arequipa generado justo después. Solo lectura.",
+    "mondayLeido": "18-dic-2026 ~23:50 hora de Lima, solo lectura",
+    "corte": "18-dic-2026 23:36 hora de Lima",
+    "periodos": {
+      "mes": "1-dic 00:00 a 18-dic 23:59 Lima",
+      "ultimos_7_dias": "12-dic 00:00 a 18-dic 23:59 Lima (7 días calendario)",
+      "hoy": "18-dic 00:00 a 23:59 Lima"
+    },
+    "avisoPazos": "Los datos comerciales dependen de la actualización oportuna de los agentes en Pazos."
+  },
+  "pazos": {
+    "lima": {
+      "captaciones": {
+        "propiedadTotal": 1353,
+        "porEstado": {
+          "Disponible": 1007,
+          "Escritura / Vendido": 170,
+          "Se dejó de comercializar": 136,
+          "Reserva": 15,
+          "(sin etapa)": 13,
+          "Minuta": 10,
+          "Corrección precio": 1,
+          "Arras": 1
+        },
+        "encargosActivos": {
+          "SALE": 275,
+          "RENTAL": 38
+        },
+        "periodos": {
+          "mes": {
+            "primeraEntradaCaptado": 30,
+            "primeraEntradaEtapaGanada": 30,
+            "propiedadesCreadas": 169,
+            "propiedadesCreadasPorEstado": {
+              "Disponible": 169
+            }
+          },
+          "ult7": {
+            "primeraEntradaCaptado": 10,
+            "primeraEntradaEtapaGanada": 10,
+            "propiedadesCreadas": 90,
+            "propiedadesCreadasPorEstado": {
+              "Disponible": 90
+            }
+          },
+          "hoy": {
+            "primeraEntradaCaptado": 1,
+            "primeraEntradaEtapaGanada": 1,
+            "propiedadesCreadas": 6,
+            "propiedadesCreadasPorEstado": {
+              "Disponible": 6
+            }
+          }
+        }
+      },
+      "leads": {
+        "SALE": {
+          "mes": {
+            "total": 3159,
+            "porFuente": {
+              "Meta Lead Ads": 2354,
+              "Marketplace": 176,
+              "Urbania / Adondevivir": 123,
+              "Whatsapp Meta Ads": 99,
+              "Base de Datos GCN": 86,
+              "WhatsApp Orgánico": 51,
+              "WhatsApp Ads": 41,
+              "Facebook GCN": 38,
+              "Proppit": 38,
+              "Tiktok / Departamento Lima": 37,
+              "Manual": 37,
+              "TikTok Orgánico": 25,
+              "Cartel de calle": 24,
+              "Instagram GCN": 14,
+              "Marca Personal": 4,
+              "Otro": 3,
+              "Facebook Gonzalo": 2,
+              "Instagram Orgánico": 2,
+              "Referido": 1,
+              "Tiktok / Departamentos gcn": 1,
+              "Agente Externo": 1,
+              "Messenger Orgánico": 1,
+              "GCN ME LO REFIRIO": 1
+            },
+            "sinAgente": 6
+          },
+          "ult7": {
+            "total": 1223,
+            "porFuente": {
+              "Meta Lead Ads": 942,
+              "Marketplace": 88,
+              "Urbania / Adondevivir": 43,
+              "WhatsApp Orgánico": 36,
+              "Manual": 27,
+              "Tiktok / Departamento Lima": 26,
+              "Proppit": 16,
+              "Whatsapp Meta Ads": 10,
+              "TikTok Orgánico": 9,
+              "Facebook GCN": 7,
+              "Base de Datos GCN": 7,
+              "Instagram GCN": 4,
+              "Marca Personal": 2,
+              "Instagram Orgánico": 2,
+              "Otro": 1,
+              "Messenger Orgánico": 1,
+              "Cartel de calle": 1,
+              "GCN ME LO REFIRIO": 1
+            },
+            "sinAgente": 4
+          },
+          "hoy": {
+            "total": 165,
+            "porFuente": {
+              "Meta Lead Ads": 140,
+              "Marketplace": 8,
+              "Proppit": 5,
+              "Base de Datos GCN": 5,
+              "Tiktok / Departamento Lima": 3,
+              "WhatsApp Orgánico": 2,
+              "TikTok Orgánico": 2
+            },
+            "sinAgente": 1
+          }
+        },
+        "ACQUISITION": {
+          "mes": {
+            "total": 628,
+            "porFuente": {
+              "Meta Lead Ads": 182,
+              "Cartel de calle": 165,
+              "Portales / Proppit": 108,
+              "Formulario Web": 44,
+              "Manual": 28,
+              "Referido": 25,
+              "Urbania / Adondevivir": 19,
+              "WhatsApp Orgánico": 18,
+              "Whatsapp Meta Ads": 12,
+              "Marca Personal": 8,
+              "WhatsApp Ads": 5,
+              "Otro": 3,
+              "Agente GCN": 3,
+              "Instagram Orgánico": 3,
+              "Instagram GCN": 2,
+              "Marketplace": 1,
+              "Tiktok Gonzalo": 1,
+              "Facebook Gonzalo": 1
+            },
+            "sinAgente": 0
+          },
+          "ult7": {
+            "total": 271,
+            "porFuente": {
+              "Meta Lead Ads": 92,
+              "Cartel de calle": 79,
+              "Urbania / Adondevivir": 18,
+              "Manual": 17,
+              "Formulario Web": 15,
+              "WhatsApp Orgánico": 11,
+              "Portales / Proppit": 11,
+              "Referido": 10,
+              "WhatsApp Ads": 5,
+              "Instagram Orgánico": 3,
+              "Marca Personal": 2,
+              "Agente GCN": 2,
+              "Instagram GCN": 2,
+              "Otro": 2,
+              "Tiktok Gonzalo": 1,
+              "Facebook Gonzalo": 1
+            },
+            "sinAgente": 0
+          },
+          "hoy": {
+            "total": 12,
+            "porFuente": {
+              "Cartel de calle": 3,
+              "Manual": 2,
+              "Meta Lead Ads": 2,
+              "Instagram Orgánico": 2,
+              "Portales / Proppit": 1,
+              "Urbania / Adondevivir": 1,
+              "Referido": 1
+            },
+            "sinAgente": 0
+          }
+        }
+      },
+      "calificados": {
+        "mes": {
+          "captacionCreados": 628,
+          "captacionLlegaronCalificado": 69,
+          "captacionTasa": 11.0,
+          "captacionEntradasCalificado": 76,
+          "captacionEtapaActual": {
+            "Intento Contacto 1": 192,
+            "Lead nuevo": 116,
+            "No califica": 81,
+            "Intento Contacto 2": 77,
+            "En gestión": 60,
+            "1era Reunión": 19,
+            "Congeladora": 18,
+            "Calificado": 9,
+            "Captado": 7,
+            "Intento Contacto 3": 7,
+            "PRE APROBACIÓN ( ACM - LEGAL )": 7,
+            "Seguimiento": 6,
+            "2da Reunión": 6,
+            "Ingreso - (ACM - LEGAL)": 6,
+            "Contesto y no responde": 5,
+            "Agendamiento de grabación": 4,
+            "APROBACIÓN ( ACM - LEGAL )": 4,
+            "No Captado": 2,
+            "Grabación": 1,
+            "Publicción en ads": 1
+          },
+          "ventasCreados": 3159,
+          "ventasContestaron": 583,
+          "ventasVisitaOSolicitud": 190,
+          "ventasNoCalificaOFalso": 229,
+          "ventasEtapaActual": {
+            "Intento de Contacto 1": 1338,
+            "Contestó 1": 263,
+            "Intento de Contacto 2": 258,
+            "Lead Nuevo": 238,
+            "No califica": 155,
+            "Congeladora": 138,
+            "Intento de Contacto 3": 131,
+            "Contestó 2": 108,
+            "Solicitaron Visita": 103,
+            "Desistieron": 102,
+            "Lead Falso": 74,
+            "Contestó 3": 63,
+            "A futuro (seguimiento)": 56,
+            "Curioso": 54,
+            "Visitaron": 40,
+            "Visitó y descartó": 18,
+            "Visitó y ofertó": 13,
+            "Reserva": 5,
+            "Minuta": 2
+          }
+        },
+        "ult7": {
+          "captacionCreados": 271,
+          "captacionLlegaronCalificado": 24,
+          "captacionTasa": 8.9,
+          "captacionEntradasCalificado": 35,
+          "captacionEtapaActual": {
+            "Intento Contacto 1": 72,
+            "Lead nuevo": 71,
+            "No califica": 35,
+            "En gestión": 32,
+            "Intento Contacto 2": 25,
+            "Congeladora": 7,
+            "1era Reunión": 6,
+            "Ingreso - (ACM - LEGAL)": 6,
+            "PRE APROBACIÓN ( ACM - LEGAL )": 5,
+            "Calificado": 3,
+            "2da Reunión": 3,
+            "Contesto y no responde": 2,
+            "Seguimiento": 1,
+            "APROBACIÓN ( ACM - LEGAL )": 1,
+            "Captado": 1,
+            "Intento Contacto 3": 1
+          },
+          "ventasCreados": 1223,
+          "ventasContestaron": 200,
+          "ventasVisitaOSolicitud": 60,
+          "ventasNoCalificaOFalso": 51,
+          "ventasEtapaActual": {
+            "Intento de Contacto 1": 602,
+            "Lead Nuevo": 145,
+            "Contestó 1": 113,
+            "Intento de Contacto 2": 111,
+            "Solicitaron Visita": 38,
+            "Contestó 2": 38,
+            "No califica": 37,
+            "Desistieron": 30,
+            "A futuro (seguimiento)": 24,
+            "Congeladora": 17,
+            "Contestó 3": 16,
+            "Lead Falso": 14,
+            "Curioso": 11,
+            "Intento de Contacto 3": 8,
+            "Visitaron": 8,
+            "Visitó y ofertó": 4,
+            "Visitó y descartó": 4,
+            "Reserva": 2,
+            "Minuta": 1
+          }
+        },
+        "hoy": {
+          "captacionCreados": 12,
+          "captacionLlegaronCalificado": 2,
+          "captacionTasa": 16.7,
+          "captacionEntradasCalificado": 5,
+          "captacionEtapaActual": {
+            "No califica": 3,
+            "Ingreso - (ACM - LEGAL)": 3,
+            "Intento Contacto 1": 2,
+            "Lead nuevo": 2,
+            "En gestión": 1,
+            "1era Reunión": 1
+          },
+          "ventasCreados": 165,
+          "ventasContestaron": 9,
+          "ventasVisitaOSolicitud": 3,
+          "ventasNoCalificaOFalso": 5,
+          "ventasEtapaActual": {
+            "Intento de Contacto 1": 80,
+            "Lead Nuevo": 58,
+            "Contestó 1": 8,
+            "Intento de Contacto 2": 8,
+            "No califica": 5,
+            "Solicitaron Visita": 2,
+            "Curioso": 2,
+            "A futuro (seguimiento)": 1,
+            "Visitó y ofertó": 1
+          }
+        }
+      },
+      "cierre": {
+        "definicion": "Estado de la propiedad en el embudo de propiedades de Pazos (Disponible, Reserva, Arras, Minuta, Escritura / Vendido, Se dejó de comercializar). Los montos son PRECIO DE LISTA del encargo, porque Pazos no guarda un monto propio de reserva.",
+        "activas": {
+          "Reserva": {
+            "propiedades": 15,
+            "sinPrecio": 5,
+            "montos": {
+              "SALE USD": {
+                "n": 6,
+                "suma": 1562000.0
+              },
+              "RENTAL USD": {
+                "n": 2,
+                "suma": 3350.0
+              },
+              "RENTAL PEN": {
+                "n": 2,
+                "suma": 6150.0
+              }
+            },
+            "detalle": [
+              {
+                "propiedad": "39",
+                "direccion": "Av Javier Prado Este 560"
+              },
+              {
+                "propiedad": "88",
+                "direccion": "dptp. 404 Edificio P Calle Los Sauces N391 Puente Piedra."
+              },
+              {
+                "propiedad": "90",
+                "direccion": "CasadePlayaAlbatrosCampo",
+                "operacion": "SALE",
+                "precio_lista": 149000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "100",
+                "direccion": "Av la marina 187"
+              },
+              {
+                "propiedad": "228",
+                "direccion": "Cjto. Res. Alameda de San Juan Psj 2 Num 154 - Triplex"
+              },
+              {
+                "propiedad": "296",
+                "direccion": "Calle 15. ProLima II - Los Olivos"
+              },
+              {
+                "propiedad": "408",
+                "direccion": "El mástil 551, casa 4",
+                "operacion": "RENTAL",
+                "precio_lista": 2000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "580",
+                "direccion": "Jiron Enrique Barrón 564 DPTO A",
+                "operacion": "SALE",
+                "precio_lista": 130000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "604",
+                "direccion": "Calle 6 175- 179",
+                "operacion": "SALE",
+                "precio_lista": 840000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "652",
+                "direccion": "san borja norte 1281",
+                "operacion": "SALE",
+                "precio_lista": 185000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "875",
+                "direccion": "Departa Calle doña maria 110Urb. Los rosales Distrito Surco",
+                "operacion": "RENTAL",
+                "precio_lista": 2650.0,
+                "moneda": "PEN"
+              },
+              {
+                "propiedad": "1127",
+                "direccion": "Flora Tristán 486 Magdalena",
+                "operacion": "SALE",
+                "precio_lista": 170000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1139",
+                "direccion": "Av el Derby 182 Surco",
+                "operacion": "RENTAL",
+                "precio_lista": 3500.0,
+                "moneda": "PEN"
+              },
+              {
+                "propiedad": "1217",
+                "direccion": "Av. Huarochiri 975 - Ate",
+                "operacion": "SALE",
+                "precio_lista": 88000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1845",
+                "direccion": "Alfredo León 128, depa 1001",
+                "operacion": "RENTAL",
+                "precio_lista": 1350.0,
+                "moneda": "USD"
+              }
+            ]
+          },
+          "Arras": {
+            "propiedades": 1,
+            "sinPrecio": 0,
+            "montos": {
+              "SALE USD": {
+                "n": 1,
+                "suma": 1800000.0
+              }
+            },
+            "detalle": [
+              {
+                "propiedad": "1226",
+                "direccion": "Calle Lola Pardo Vargas #375 - Miraflores",
+                "operacion": "SALE",
+                "precio_lista": 1800000.0,
+                "moneda": "USD"
+              }
+            ]
+          },
+          "Minuta": {
+            "propiedades": 10,
+            "sinPrecio": 4,
+            "montos": {
+              "SALE USD": {
+                "n": 6,
+                "suma": 1465000.0
+              }
+            },
+            "detalle": [
+              {
+                "propiedad": "72",
+                "direccion": "AV. SAN BORJA SUR # 254"
+              },
+              {
+                "propiedad": "147",
+                "direccion": "Pasaje Los mirlos 154",
+                "operacion": "SALE",
+                "precio_lista": 275000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "216",
+                "direccion": "Jiron Alberto Alexander 2325 Dpto. 203 Lince"
+              },
+              {
+                "propiedad": "231",
+                "direccion": "Calle Doña Nelly 120 edificio Las Moras Block 4 piso 3 Santi"
+              },
+              {
+                "propiedad": "383",
+                "direccion": "Pasaje Los Mirlos 154, San Borja"
+              },
+              {
+                "propiedad": "600",
+                "direccion": "URB LA ESTANCIA DE LURIN V ETAPA- PJE T5 MZ. TC LT. 08-09",
+                "operacion": "SALE",
+                "precio_lista": 125000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "993",
+                "direccion": "Calle Germán Schreiber 275 – San Isidro",
+                "operacion": "SALE",
+                "precio_lista": 360000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1093",
+                "direccion": "AV. MANUEL CIPRIANO DULANTO Nro. 1447 DPTO. 1504",
+                "operacion": "SALE",
+                "precio_lista": 143000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1146",
+                "direccion": "Robles 303 dpto 505 san isidro",
+                "operacion": "SALE",
+                "precio_lista": 305000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1592",
+                "direccion": "Calle Madrid N°152 Dpto 302",
+                "operacion": "SALE",
+                "precio_lista": 257000.0,
+                "moneda": "USD"
+              }
+            ]
+          }
+        },
+        "movimientosDiciembre": [
+          {
+            "fecha": "2026-12-12 17:56",
+            "propiedad": "1093",
+            "direccion": "AV. MANUEL CIPRIANO DULANTO Nro. 1447 DPTO. 1504",
+            "de": "Reserva",
+            "a": "Minuta",
+            "estadoActual": "Minuta",
+            "operacion": "SALE",
+            "precioLista": 143000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-14 19:22",
+            "propiedad": "1592",
+            "direccion": "Calle Madrid N°152 Dpto 302",
+            "de": "Disponible",
+            "a": "Reserva",
+            "estadoActual": "Minuta",
+            "operacion": "SALE",
+            "precioLista": 257000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-14 19:22",
+            "propiedad": "1592",
+            "direccion": "Calle Madrid N°152 Dpto 302",
+            "de": "Reserva",
+            "a": "Minuta",
+            "estadoActual": "Minuta",
+            "operacion": "SALE",
+            "precioLista": 257000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-15 16:20",
+            "propiedad": "1226",
+            "direccion": "Calle Lola Pardo Vargas #375 - Miraflores",
+            "de": "Disponible",
+            "a": "Arras",
+            "estadoActual": "Arras",
+            "operacion": "SALE",
+            "precioLista": 1800000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          }
+        ],
+        "leadsPorEtapa": {
+          "Reserva": {
+            "actualmente": 41,
+            "periodos": {
+              "mes": {
+                "primeraEntrada": 9,
+                "montosPrecioLista": {
+                  "SALE|USD": {
+                    "n": 4,
+                    "suma": 701999.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 5
+              },
+              "ult7": {
+                "primeraEntrada": 3,
+                "montosPrecioLista": {
+                  "SALE|USD": {
+                    "n": 2,
+                    "suma": 187000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 1
+              },
+              "hoy": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              }
+            }
+          },
+          "Minuta": {
+            "actualmente": 14,
+            "periodos": {
+              "mes": {
+                "primeraEntrada": 3,
+                "montosPrecioLista": {
+                  "SALE|USD": {
+                    "n": 2,
+                    "suma": 268000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 1
+              },
+              "ult7": {
+                "primeraEntrada": 3,
+                "montosPrecioLista": {
+                  "SALE|USD": {
+                    "n": 2,
+                    "suma": 268000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 1
+              },
+              "hoy": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              }
+            }
+          },
+          "Escritura pública (Vendido)": {
+            "actualmente": 75,
+            "periodos": {
+              "mes": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              },
+              "ult7": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              },
+              "hoy": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              }
+            }
+          }
+        },
+        "ventas": {
+          "registradasDiciembre": 0,
+          "historico": 50,
+          "ultima": "2026-11-28 18:27",
+          "montosDiciembre": {},
+          "propiedadesEscrituraHoy": 170,
+          "nota": "Venta = evento SALE_REGISTERED en la actividad de Pazos (trae precio y moneda) y estado de propiedad «Escritura / Vendido»."
+        }
+      },
+      "calidad": {
+        "leadsMes": 3787,
+        "leadsMesSinFuente": 0,
+        "contactoRepetido": 312,
+        "disponible": 1007,
+        "disponibleSinAgente": 66,
+        "disponibleCuentaNoAgente": {
+          "Renzo Supervisor Comercial": 11,
+          "Diego Arevalo": 4,
+          "Gonzalo Cavero": 3,
+          "Coordinadora MKT": 2,
+          "Soporte PAZOS.AI": 1
+        },
+        "disponibleSinEncargo": 838,
+        "disponibleSinCambio30": 657,
+        "vendidasSinCierre": 71,
+        "leadPrecioFinal": 39,
+        "ultimoFormularioWeb": "2026-12-17 07:43"
+      }
+    },
+    "arequipa": {
+      "captaciones": {
+        "propiedadTotal": 122,
+        "porEstado": {
+          "Disponible": 101,
+          "Se dejó de comercializar": 11,
+          "(sin etapa)": 5,
+          "Reserva": 3,
+          "Minuta": 1,
+          "Escritura / Vendido": 1
+        },
+        "encargosActivos": {
+          "SALE": 19,
+          "RENTAL": 5
+        },
+        "periodos": {
+          "mes": {
+            "primeraEntradaCaptado": 2,
+            "primeraEntradaEtapaGanada": 2,
+            "propiedadesCreadas": 42,
+            "propiedadesCreadasPorEstado": {
+              "Disponible": 42
+            }
+          },
+          "ult7": {
+            "primeraEntradaCaptado": 1,
+            "primeraEntradaEtapaGanada": 1,
+            "propiedadesCreadas": 24,
+            "propiedadesCreadasPorEstado": {
+              "Disponible": 24
+            }
+          },
+          "hoy": {
+            "primeraEntradaCaptado": 1,
+            "primeraEntradaEtapaGanada": 1,
+            "propiedadesCreadas": 1,
+            "propiedadesCreadasPorEstado": {
+              "Disponible": 1
+            }
+          }
+        }
+      },
+      "leads": {
+        "SALE": {
+          "mes": {
+            "total": 227,
+            "porFuente": {
+              "Meta Lead Ads": 162,
+              "Messenger Orgánico": 28,
+              "Marketplace": 9,
+              "Manual": 8,
+              "WhatsApp Orgánico": 6,
+              "TikTok Orgánico": 6,
+              "Proppit": 2,
+              "Facebook GCN": 2,
+              "Instagram Gonzalo": 1,
+              "Instagram GCN": 1,
+              "GCN ME LO REFIRIO": 1,
+              "Marca Personal": 1
+            },
+            "sinAgente": 0
+          },
+          "ult7": {
+            "total": 66,
+            "porFuente": {
+              "Meta Lead Ads": 63,
+              "Messenger Orgánico": 2,
+              "TikTok Orgánico": 1
+            },
+            "sinAgente": 0
+          },
+          "hoy": {
+            "total": 12,
+            "porFuente": {
+              "Meta Lead Ads": 12
+            },
+            "sinAgente": 0
+          }
+        },
+        "ACQUISITION": {
+          "mes": {
+            "total": 163,
+            "porFuente": {
+              "Cartel de calle": 35,
+              "Llamada directa": 25,
+              "Meta Lead Ads": 23,
+              "Manual": 20,
+              "Marketplace": 17,
+              "Facebook GCN": 16,
+              "WhatsApp Orgánico": 7,
+              "Instagram Orgánico": 6,
+              "Referido": 4,
+              "Marca Personal": 4,
+              "Personal Shopper Captador": 2,
+              "Messenger Orgánico": 2,
+              "Idealista": 1,
+              "Otro": 1
+            },
+            "sinAgente": 0
+          },
+          "ult7": {
+            "total": 74,
+            "porFuente": {
+              "Cartel de calle": 17,
+              "Manual": 16,
+              "Marketplace": 11,
+              "Llamada directa": 7,
+              "Instagram Orgánico": 5,
+              "Facebook GCN": 4,
+              "WhatsApp Orgánico": 3,
+              "Marca Personal": 3,
+              "Meta Lead Ads": 3,
+              "Referido": 2,
+              "Messenger Orgánico": 1,
+              "Idealista": 1,
+              "Otro": 1
+            },
+            "sinAgente": 0
+          },
+          "hoy": {
+            "total": 2,
+            "porFuente": {
+              "Otro": 1,
+              "Facebook GCN": 1
+            },
+            "sinAgente": 0
+          }
+        }
+      },
+      "calificados": {
+        "mes": {
+          "captacionCreados": 163,
+          "captacionLlegaronCalificado": 16,
+          "captacionTasa": 9.8,
+          "captacionEntradasCalificado": 20,
+          "captacionEtapaActual": {
+            "Intento Contacto 1": 43,
+            "En gestión": 24,
+            "Lead nuevo": 24,
+            "Intento Contacto 2": 20,
+            "1era Reunión": 16,
+            "Congeladora": 13,
+            "Intento Contacto 3": 10,
+            "No califica": 4,
+            "No Captado": 3,
+            "Contesto y no responde": 1,
+            "Ingreso - (ACM - LEGAL)": 1,
+            "Calificado": 1,
+            "2da Reunión": 1,
+            "Aprobación - Área ACM": 1,
+            "Captado": 1
+          },
+          "ventasCreados": 227,
+          "ventasContestaron": 69,
+          "ventasVisitaOSolicitud": 51,
+          "ventasNoCalificaOFalso": 26,
+          "ventasEtapaActual": {
+            "Intento de Contacto 1": 58,
+            "Contestó 1": 33,
+            "Intento de Contacto 2": 25,
+            "Solicitaron Visita": 24,
+            "Lead Nuevo": 22,
+            "No califica": 22,
+            "Visitaron": 12,
+            "A futuro (seguimiento)": 5,
+            "Lead Falso": 4,
+            "Desistieron": 4,
+            "Visitó y ofertó": 3,
+            "Contestó 2": 3,
+            "Visitó y descartó": 3,
+            "Curioso": 3,
+            "Contestó 3": 2,
+            "Congeladora": 2,
+            "Reserva": 1,
+            "Escritura pública (Vendido)": 1
+          }
+        },
+        "ult7": {
+          "captacionCreados": 74,
+          "captacionLlegaronCalificado": 4,
+          "captacionTasa": 5.4,
+          "captacionEntradasCalificado": 11,
+          "captacionEtapaActual": {
+            "Lead nuevo": 23,
+            "Intento Contacto 1": 22,
+            "Intento Contacto 2": 11,
+            "En gestión": 8,
+            "1era Reunión": 3,
+            "Congeladora": 2,
+            "Intento Contacto 3": 2,
+            "Aprobación - Área ACM": 1,
+            "No califica": 1,
+            "Captado": 1
+          },
+          "ventasCreados": 66,
+          "ventasContestaron": 23,
+          "ventasVisitaOSolicitud": 12,
+          "ventasNoCalificaOFalso": 5,
+          "ventasEtapaActual": {
+            "Intento de Contacto 1": 23,
+            "Contestó 1": 15,
+            "Intento de Contacto 2": 6,
+            "Solicitaron Visita": 6,
+            "Lead Nuevo": 6,
+            "Visitaron": 5,
+            "No califica": 3,
+            "Lead Falso": 2
+          }
+        },
+        "hoy": {
+          "captacionCreados": 2,
+          "captacionLlegaronCalificado": 0,
+          "captacionTasa": 0.0,
+          "captacionEntradasCalificado": 0,
+          "captacionEtapaActual": {
+            "Intento Contacto 1": 1,
+            "Captado": 1
+          },
+          "ventasCreados": 12,
+          "ventasContestaron": 4,
+          "ventasVisitaOSolicitud": 0,
+          "ventasNoCalificaOFalso": 2,
+          "ventasEtapaActual": {
+            "Lead Nuevo": 5,
+            "Contestó 1": 4,
+            "No califica": 2,
+            "Intento de Contacto 1": 1
+          }
+        }
+      },
+      "cierre": {
+        "definicion": "Estado de la propiedad en el embudo de propiedades de Pazos (Disponible, Reserva, Arras, Minuta, Escritura / Vendido, Se dejó de comercializar). Los montos son PRECIO DE LISTA del encargo, porque Pazos no guarda un monto propio de reserva.",
+        "activas": {
+          "Reserva": {
+            "propiedades": 3,
+            "sinPrecio": 0,
+            "montos": {
+              "SALE USD": {
+                "n": 3,
+                "suma": 3375000.0
+              }
+            },
+            "detalle": [
+              {
+                "propiedad": "1282",
+                "direccion": "Santa Isabel Lateral I, Av. Aviación Km 6, Sub Lote 2, Zona",
+                "operacion": "SALE",
+                "precio_lista": 180000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1291",
+                "direccion": "Calle Andres Martinez",
+                "operacion": "SALE",
+                "precio_lista": 2800000.0,
+                "moneda": "USD"
+              },
+              {
+                "propiedad": "1807",
+                "direccion": "PUEBLO JOVEN HUNTER",
+                "operacion": "SALE",
+                "precio_lista": 395000.0,
+                "moneda": "USD"
+              }
+            ]
+          },
+          "Arras": {
+            "propiedades": 0,
+            "sinPrecio": 0,
+            "montos": {},
+            "detalle": []
+          },
+          "Minuta": {
+            "propiedades": 1,
+            "sinPrecio": 0,
+            "montos": {
+              "SALE USD": {
+                "n": 1,
+                "suma": 182000.0
+              }
+            },
+            "detalle": [
+              {
+                "propiedad": "1333",
+                "direccion": "Urb. Casa Campo",
+                "operacion": "SALE",
+                "precio_lista": 182000.0,
+                "moneda": "USD"
+              }
+            ]
+          }
+        },
+        "movimientosDiciembre": [
+          {
+            "fecha": "2026-12-07 14:25",
+            "propiedad": "1291",
+            "direccion": "Calle Andres Martinez",
+            "de": "Disponible",
+            "a": "Reserva",
+            "estadoActual": "Reserva",
+            "operacion": "SALE",
+            "precioLista": 2800000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-10 03:46",
+            "propiedad": "1333",
+            "direccion": "Urb. Casa Campo",
+            "de": "Disponible",
+            "a": "Reserva",
+            "estadoActual": "Minuta",
+            "operacion": "SALE",
+            "precioLista": 182000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-10 10:52",
+            "propiedad": "1282",
+            "direccion": "Santa Isabel Lateral I, Av. Aviación Km 6, Sub Lote 2, Zona",
+            "de": "Disponible",
+            "a": "Reserva",
+            "estadoActual": "Reserva",
+            "operacion": "SALE",
+            "precioLista": 180000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-10 10:52",
+            "propiedad": "1807",
+            "direccion": "PUEBLO JOVEN HUNTER",
+            "de": "Disponible",
+            "a": "Reserva",
+            "estadoActual": "Reserva",
+            "operacion": "SALE",
+            "precioLista": 395000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          },
+          {
+            "fecha": "2026-12-17 13:44",
+            "propiedad": "2593",
+            "direccion": "Av Dolores",
+            "de": "Disponible",
+            "a": "Escritura / Vendido",
+            "estadoActual": "Escritura / Vendido",
+            "operacion": "RENTAL",
+            "precioLista": 4000.0,
+            "moneda": "PEN",
+            "precioCierre": 3800.0,
+            "monedaCierre": "PEN"
+          },
+          {
+            "fecha": "2026-12-17 20:38",
+            "propiedad": "1333",
+            "direccion": "Urb. Casa Campo",
+            "de": "Reserva",
+            "a": "Minuta",
+            "estadoActual": "Minuta",
+            "operacion": "SALE",
+            "precioLista": 182000.0,
+            "moneda": "USD",
+            "precioCierre": null,
+            "monedaCierre": null
+          }
+        ],
+        "leadsPorEtapa": {
+          "Reserva": {
+            "actualmente": 7,
+            "periodos": {
+              "mes": {
+                "primeraEntrada": 3,
+                "montosPrecioLista": {
+                  "SALE|USD": {
+                    "n": 2,
+                    "suma": 308000.0
+                  },
+                  "RENTAL|PEN": {
+                    "n": 1,
+                    "suma": 4000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 0
+              },
+              "ult7": {
+                "primeraEntrada": 1,
+                "montosPrecioLista": {
+                  "RENTAL|PEN": {
+                    "n": 1,
+                    "suma": 4000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 0
+              },
+              "hoy": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              }
+            }
+          },
+          "Minuta": {
+            "actualmente": 1,
+            "periodos": {
+              "mes": {
+                "primeraEntrada": 1,
+                "montosPrecioLista": {
+                  "RENTAL|PEN": {
+                    "n": 1,
+                    "suma": 4000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 0
+              },
+              "ult7": {
+                "primeraEntrada": 1,
+                "montosPrecioLista": {
+                  "RENTAL|PEN": {
+                    "n": 1,
+                    "suma": 4000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 0
+              },
+              "hoy": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              }
+            }
+          },
+          "Escritura pública (Vendido)": {
+            "actualmente": 1,
+            "periodos": {
+              "mes": {
+                "primeraEntrada": 1,
+                "montosPrecioLista": {
+                  "RENTAL|PEN": {
+                    "n": 1,
+                    "suma": 4000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 0
+              },
+              "ult7": {
+                "primeraEntrada": 1,
+                "montosPrecioLista": {
+                  "RENTAL|PEN": {
+                    "n": 1,
+                    "suma": 4000.0
+                  }
+                },
+                "sinPrecioOSinPropiedad": 0
+              },
+              "hoy": {
+                "primeraEntrada": 0,
+                "montosPrecioLista": {},
+                "sinPrecioOSinPropiedad": 0
+              }
+            }
+          }
+        },
+        "ventas": {
+          "registradasDiciembre": 1,
+          "historico": 1,
+          "ultima": "2026-12-17 13:44",
+          "montosDiciembre": {
+            "RENTAL PEN": {
+              "n": 1,
+              "suma": 3800.0
+            }
+          },
+          "propiedadesEscrituraHoy": 1,
+          "nota": "Venta = evento SALE_REGISTERED en la actividad de Pazos (trae precio y moneda) y estado de propiedad «Escritura / Vendido»."
+        }
+      },
+      "calidad": {
+        "leadsMes": 390,
+        "leadsMesSinFuente": 0,
+        "contactoRepetido": 14,
+        "disponible": 101,
+        "disponibleSinAgente": 3,
+        "disponibleCuentaNoAgente": {
+          "Renzo Supervisor Comercial": 1
+        },
+        "disponibleSinEncargo": 89,
+        "disponibleSinCambio30": 27,
+        "vendidasSinCierre": 0,
+        "leadPrecioFinal": 0,
+        "ultimoFormularioWeb": null
+      }
+    }
+  },
+  "monday": {
+    "workspace": "Marketing 3.0",
+    "notaSede": "El corte de Marketing 3.0 no desglosa las cifras de producción por sede. Se muestran los totales auditados del espacio de trabajo.",
+    "pipeline": {
+      "items": 128,
+      "etapas": {
+        "Pausada · motivo por confirmar": 2,
+        "Campaña finalizada": 22,
+        "Campañas activas": 50,
+        "Pausado por solicitud": 13,
+        "Reservada": 7,
+        "Captada": 3,
+        "Grabación agendada": 7,
+        "En grabación": 2,
+        "Pausado por falta presupuesto": 2,
+        "Solo material del agente": 1,
+        "En espera de agendamiento": 5,
+        "Consulta Diego Arévalo": 3,
+        "Fuera de venta": 9,
+        "Vendida": 2
+      },
+      "grabaciones": {
+        "agendadas": 7,
+        "enGrabacion": 2,
+        "esperaAgendamiento": 5,
+        "consultaDiego": 3,
+        "captada": 3,
+        "detalle": [
+          {
+            "item": "Malecón Rivera Norte 614 dpto 103 (San Bartolo)",
+            "pazos": "1210",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": "2026-12-11"
+          },
+          {
+            "item": "Dúplex Jr. Marcona 135 dpto 202 (Surco)",
+            "pazos": "1920",
+            "etapa": "En grabación",
+            "fecha_grabacion": "2026-12-14"
+          },
+          {
+            "item": "Flat Jr. Combate de Angamos 548 (Surco)",
+            "pazos": "2836",
+            "etapa": "En grabación",
+            "fecha_grabacion": "2026-12-14"
+          },
+          {
+            "item": "Flat Los Canarios 103 dpto 207 (Surquillo)",
+            "pazos": "2595",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": "2026-12-23"
+          },
+          {
+            "item": "Flat San Borja Sur 883 (San Borja)",
+            "pazos": "910",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": null
+          },
+          {
+            "item": "Local comercial Jiron Huallaga 246, Lima",
+            "pazos": "3490",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": "2026-12-16 09:30"
+          },
+          {
+            "item": "Local 31 Jiron Huallaga 246, Lima",
+            "pazos": "3489",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": "2026-12-16 09:30"
+          },
+          {
+            "item": "Flat Av. Olavegoya 1918, Jesús María",
+            "pazos": "5150",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": "2026-12-19 10:00"
+          },
+          {
+            "item": "Casa Calle 2, Mz. C, Lote 9, Urb. Las Casuarinas de San Diego, San Martín de Porres",
+            "pazos": "3083",
+            "etapa": "Grabación agendada",
+            "fecha_grabacion": "2026-12-19"
+          }
+        ]
+      }
+    },
+    "videos": {
+      "items": 92,
+      "estados": {
+        "Sin pieza": 5,
+        "Cambios pedidos": 10,
+        "Aprobado": 38,
+        "Por confirmar": 7,
+        "Listo para aprobar": 1,
+        "Corregido": 1,
+        "Agendado": 3,
+        "Listo para lanzar": 11,
+        "En edición": 1,
+        "Pendiente": 15
+      },
+      "grupos": {
+        "4 · Sin pieza / por confirmar": 61,
+        "1 · En curso (agendar, grabar, editar)": 31
+      }
+    },
+    "diseno": {
+      "items": 90,
+      "estados": {
+        "Listo para aprobar": 3,
+        "Aprobado": 40,
+        "Por confirmar": 8,
+        "Hay que cambiar": 7,
+        "Corregido": 3,
+        "Pendiente": 16,
+        "Listo para lanzar": 9,
+        "En diseño": 3,
+        "Solo edición": 1
+      },
+      "grupos": {
+        "4 · Sin pieza / por confirmar": 58,
+        "3 · Listos / aprobados": 11,
+        "2 · En revisión / cambios": 1,
+        "1 · En curso (diseñar)": 20
+      }
+    },
+    "campanas": {
+      "items": 143,
+      "estados": {
+        "Activa": 53,
+        "Detenido": 3,
+        "En standby": 38,
+        "Finalizada": 29,
+        "Borrador en pausa": 11,
+        "Sin montar": 9
+      },
+      "grupos": {
+        "1 · Activas": 54,
+        "2 · Borrador en pausa": 5,
+        "3 · Sin montar / por verificar en Meta": 20,
+        "4 · En standby / pausadas": 37,
+        "5 · Finalizadas (se cargan después)": 27
+      },
+      "nota": "No existe un estado «Sin saldo» en Estado de campaña; en el pipeline hay 2 filas «Pausado por falta presupuesto». Hay desalineación entre grupo y estado (por ejemplo, 5 «Activa» en el grupo «Sin montar», 3 «Finalizada» y 2 «En standby» en el grupo «Activas»)."
+    },
+    "cruce": {
+      "filasConIdPazos": 127,
+      "estadoDistinto": [
+        {
+          "pazos": "1592",
+          "monday": "Disponible",
+          "pazos_estado": "Minuta"
+        },
+        {
+          "pazos": "1226",
+          "monday": "Disponible",
+          "pazos_estado": "Arras"
+        },
+        {
+          "pazos": "1282",
+          "monday": "Disponible",
+          "pazos_estado": "Reserva"
+        },
+        {
+          "pazos": "1093",
+          "monday": "Reservada",
+          "pazos_estado": "Minuta"
+        },
+        {
+          "pazos": "1009",
+          "monday": "Disponible",
+          "pazos_estado": "Se dejó de comercializar"
+        },
+        {
+          "pazos": "1178",
+          "monday": "Disponible",
+          "pazos_estado": "Se dejó de comercializar"
+        }
+      ],
+      "nota": "La mayoría de las 62 diferencias textuales son solo nombre corto vs nombre completo. Filas duplicadas en Pipeline: Pazos 1402 y 1657 aparecen 2 veces."
+    }
+  },
+  "trabas": [
+    {
+      "id": "aviacion-360",
+      "titulo": "Aviación 360 · cambio de creativo en espera",
+      "sede": "lima",
+      "responsable": "Eduardo García",
+      "estado": "Esperando decisión",
+      "pazos": "3163",
+      "detalle": "El estático 4 concentra el gasto con tasa de clics baja. El cambio quedó en espera por orden de Eduardo, tras la respuesta de Diego Arévalo. No se tocó nada en Meta. Cuando Eduardo libere, el movimiento previsto es pausar los estáticos y dejar el gasto en video y carrusel.",
+      "decision": "Liberar o mantener en espera el cambio de creativo."
+    },
+    {
+      "id": "jr-union-1087",
+      "titulo": "Jr. de la Unión 1087 dpto 901 · lanzamiento trabado",
+      "sede": "lima",
+      "responsable": "Eduardo García",
+      "estado": "Escalado",
+      "pazos": "3053",
+      "detalle": "El 14-dic a las 19:25 hora de Lima se cerró la sesión de Meta en el navegador compartido y Ads Manager pide iniciar sesión. Faltan el formulario y los anuncios A y B. La campaña y el conjunto siguen en pausa. El caso está escalado a Eduardo.",
+      "decision": "Reingresar a Meta en el navegador compartido para destrancar el lanzamiento."
+    },
+    {
+      "id": "aqp-whatsapp-atribucion",
+      "titulo": "Captación Arequipa · leads de WhatsApp sin atribución",
+      "sede": "arequipa",
+      "responsable": "Eduardo García",
+      "estado": "Esperando a alguien",
+      "pazos": null,
+      "detalle": "Por decisión de Eduardo, la captación sigue por WhatsApp y sus leads se registran en Pazos. Falta definir a dónde llegan las conversaciones, quién las atiende y quién carga cada lead con su origen de campaña, incluidas las 6 actuales. Nadie cambia el destino.",
+      "decision": "Cerrar el mapa de atención y carga en Pazos, sin cambiar el destino de WhatsApp."
+    }
+  ],
+  "optimizaciones": [
+    {
+      "id": "opt-playuelas-1348",
+      "propiedad": "Dúplex Playuelas 1348 · La Perla",
+      "sede": "lima",
+      "tipo": "Renovación creativa",
+      "prioridad": "Alta",
+      "campana": "MG_PS_Misshell_Dúplex Playuelas_La Perla_201126",
+      "pazos": "1348",
+      "requiereEditorHumano": true,
+      "analisis": "La campaña figura con Meta 2 no cumplida. Al corte del 18-dic espera a Control de Pauta para quitar Marketplace, Búsqueda y Notificaciones, y a Producción para más videos tipo TikTok. La API del 18-dic registró ubicaciones sin cambio y 6 anuncios activos.",
+      "metricas": [
+        "6 anuncios activos al 18-dic",
+        "Ubicaciones sin cambio al corte",
+        "Meta 2 no cumplida",
+        "El corte no incluye gasto, tasa de clics ni costo por lead de esta campaña"
+      ],
+      "metodo": "Renovar el creativo con videos tipo TikTok y ajustar ubicaciones, retirando Marketplace, Búsqueda y Notificaciones. Si se aprueba un video nuevo, la pieza la produce un editor audiovisual humano.",
+      "proyeccion": "El corte no trae una base numérica para proyectar leads o costo. El efecto esperado es renovar el creativo fatigado y dejar de entregar en las ubicaciones que la revisión pidió quitar.",
+      "opciones": {
+        "A": "Aprobar la renovación creativa con editor audiovisual humano y quitar Marketplace, Búsqueda y Notificaciones.",
+        "B": "Ajustar solo las ubicaciones ahora y dejar la renovación de video para una segunda decisión.",
+        "C": "Mantener la campaña como está y pedir más evidencia antes de mover pauta o creativo."
+      }
+    },
+    {
+      "id": "opt-aqp-whatsapp",
+      "propiedad": "Captación Arequipa",
+      "sede": "arequipa",
+      "tipo": "Ajuste de atribución",
+      "prioridad": "Alta",
+      "campana": "Captación Arequipa",
+      "pazos": null,
+      "requiereEditorHumano": false,
+      "analisis": "Los leads de WhatsApp de Captación Arequipa no tienen atribución en Pazos. Eduardo decidió que el canal sigue por WhatsApp y que cada lead se registra en Pazos. Hay 6 leads actuales sin origen de campaña cargado. Nadie cambia el destino. En paralelo, la campaña figura en pausa desde el 18-dic a las 14:15 y no tiene fila en Campañas · Estado.",
+      "metricas": [
+        "163 leads de Captación en Arequipa del 1 al 18 de diciembre",
+        "7 de esos leads figuran como WhatsApp Orgánico",
+        "6 leads actuales citados sin origen de campaña en Pazos",
+        "Campaña en pausa desde el 18-dic 14:15"
+      ],
+      "metodo": "Mantener WhatsApp como destino y corregir la carga en Pazos: cada conversación queda con origen de campaña, empezando por los 6 leads actuales. Identificar quién atiende y quién registra.",
+      "proyeccion": "El corte no permite proyectar un volumen nuevo. El efecto esperado es que los leads de esta captación dejen de quedar sin origen y puedan leerse por campaña en Pazos.",
+      "opciones": {
+        "A": "Mantener WhatsApp y exigir la carga en Pazos con origen de campaña, empezando por los 6 leads actuales.",
+        "B": "Primero identificar quién atiende las conversaciones y quién carga Pazos; no reactivar la campaña hasta cerrar ese mapa.",
+        "C": "Mantener la campaña en pausa hasta que la atribución de los leads actuales quede corregida."
+      }
+    }
+  ]
+}
