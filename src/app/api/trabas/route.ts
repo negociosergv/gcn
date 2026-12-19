@@ -5,14 +5,14 @@ import { cleanText, isDirector } from "@/lib/validate";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const identity = await requireViewer(request);
-  if (identity instanceof Response) return identity;
+  const access = await requireViewer(request);
+  if (access instanceof Response) return access;
   return json({ trabas: await listTrabas() });
 }
 
 export async function POST(request: Request) {
-  const identity = await requireViewer(request);
-  if (identity instanceof Response) return identity;
+  const access = await requireViewer(request);
+  if (access instanceof Response) return access;
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const id = cleanText(body?.id, 80);

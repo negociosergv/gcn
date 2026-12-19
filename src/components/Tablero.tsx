@@ -202,6 +202,10 @@ export function Tablero() {
 
   const load = useCallback(async () => {
     const response = await fetch(`/api/tablero?sede=${sede}&periodo=${periodo}`, { cache: "no-store" });
+    if (response.status === 401) {
+      window.location.reload();
+      return;
+    }
     if (!response.ok) {
       setError("No se pudo cargar el tablero.");
       return;

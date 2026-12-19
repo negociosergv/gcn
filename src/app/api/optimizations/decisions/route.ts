@@ -28,12 +28,12 @@ export async function GET(request: Request) {
     return json({ error: "El token de sincronización aún no está configurado." }, 503);
   }
 
-  const identity = await requireViewer(request);
-  if (identity instanceof Response) {
+  const access = await requireViewer(request);
+  if (access instanceof Response) {
     if (request.headers.get("authorization") || request.headers.get("x-gcn-sync-token")) {
       return json({ error: "No autorizado." }, 401);
     }
-    return identity;
+    return access;
   }
 
   const optimizaciones = await listOptimizaciones();
@@ -50,8 +50,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const identity = await requireViewer(request);
-  if (identity instanceof Response) return identity;
+  const access = await requireViewer(request);
+  if (access instanceof Response) return access;
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const optimizacionId = cleanText(body?.optimizacionId, 80);

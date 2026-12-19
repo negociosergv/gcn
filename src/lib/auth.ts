@@ -1,13 +1,9 @@
 import { timingSafeEqual } from "node:crypto";
-import { requireIdentity } from "../../cursor/identity";
+import { hasDashboardSession } from "./session";
 
 export async function requireViewer(request: Request) {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) return identity;
-  if (identity.kind !== "person") {
-    return json({ error: "No autorizado." }, 403);
-  }
-  return identity;
+  if (await hasDashboardSession(request)) return true;
+  return json({ error: "Ingresa la contraseña del tablero." }, 401);
 }
 
 export function syncTokenConfigured() {

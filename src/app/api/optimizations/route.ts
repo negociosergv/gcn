@@ -5,8 +5,8 @@ import { parseOptimizacion } from "@/lib/validate";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const identity = await requireViewer(request);
-  if (identity instanceof Response) return identity;
+  const access = await requireViewer(request);
+  if (access instanceof Response) return access;
   return json({ optimizaciones: await listOptimizaciones() });
 }
 
