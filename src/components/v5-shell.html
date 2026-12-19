@@ -1,0 +1,383 @@
+<div class="ticker" aria-label="Cinta de indicadores"><div class="ticker-track"></div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo logo-dark" src="/logo-gcn-blanco.png" alt="GCN">
+      <img class="logo logo-light" src="/logo-gcn-dorado.png" alt="GCN">
+      <span class="divider"></span>
+      <div><h1>Dashboard Directivo</h1></div>
+    </div>
+    <div class="top-right">
+      <span class="live"><i></i>EN VIVO</span>
+      <div class="clockbox"><span class="clock" data-clock>--:--:--</span><small><span data-date></span> · Lima (UTC-5)</small></div>
+      <button class="btn" data-theme-toggle aria-pressed="false"><span class="tt-ico">◐</span><span class="tt-label">Modo claro</span></button>
+      <button class="btn dec-btn" data-drawer-toggle aria-label="Abrir decisiones pendientes"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Decisiones</span> <span class="badge" data-pending-badge>0</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Menú lateral">
+    <div class="sb-head">
+      <span class="sb-title">Menú</span>
+      <button type="button" class="sb-toggle" id="sb-toggle" aria-label="Contraer menú" aria-expanded="true" title="Contraer menú">
+        <svg class="sb-toggle-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <nav class="tabs sb-nav" aria-label="Vistas">
+      <button data-view-btn="dashboard" data-tip="Dashboard Gerencia"><span class="sb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="8" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="14" width="7.5" height="7" rx="1.5"/></svg></span><span class="sb-label">Dashboard Gerencia</span></button>
+      <button data-view-btn="decisiones" data-tip="Tablero de Decisiones"><span class="sb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5l2.2 2.2L15.5 9"/><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 4v-4H5.5A1.5 1.5 0 0 1 4 14.5z"/></svg><span class="badge sb-badge-mini" data-pending-badge>0</span></span><span class="sb-label">Tablero de Decisiones</span><span class="badge sb-badge" data-pending-badge>0</span></button>
+      <button data-view-btn="pipeline" data-tip="Pipeline · Propiedades"><span class="sb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l6-4v17"/><path d="M11 9h8v12"/><path d="M8 10h.01M8 13.5h.01M8 17h.01M14.5 12.5h1.5M14.5 16h1.5"/></svg></span><span class="sb-label">Pipeline · Propiedades</span></button>
+      <button data-view-btn="proyectos" data-tip="Proyectos · Dirección"><span class="sb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/></svg></span><span class="sb-label">Proyectos · Dirección</span></button>
+      <button data-view-btn="equipo" data-tip="Equipo &amp; Bots"><span class="sb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.6.2 4.5 2.2 4.5 5"/></svg></span><span class="sb-label">Equipo &amp; Bots</span></button>
+    </nav>
+  </aside>
+  <main class="main" id="main-area">
+
+  <section class="view" data-view="dashboard">
+    <div class="filters">
+      <span class="lbl">Sede</span>
+      <div class="seg"><button data-sede="todas">Todas</button><button data-sede="lima">Lima</button><button data-sede="aqp">Arequipa</button></div>
+      <span class="lbl">Periodo</span>
+      <div class="seg"><button data-period="hoy">Hoy</button><button data-period="7d">7 días</button><button data-period="18d">18 días (Dic)</button><button data-period="mes">Mes</button></div>
+      <div class="range"><input type="date" class="date-in" data-from min="2026-11-01" max="2026-12-18" aria-label="Desde"><span class="muted">→</span><input type="date" class="date-in" data-to min="2026-11-01" max="2026-12-18" aria-label="Hasta"></div>
+      <button class="btn" data-adv-toggle aria-expanded="false">Filtros avanzados <span class="badge" data-adv-count style="display:none">0</span></button>
+      <div class="chips"></div>
+    </div>
+    <div class="adv-panel">
+      <div class="adv-grid">
+        <label><span class="lbl">Canal</span><select class="sel" data-filter="canal"></select></label>
+        <label><span class="lbl">Fuente (Pazos)</span><select class="sel" data-filter="fuente"></select></label>
+        <label><span class="lbl">Agente / PS</span><select class="sel" data-filter="agente"></select></label>
+        <label><span class="lbl">Operación</span><select class="sel" data-filter="op"><option value="">Venta y alquiler</option><option>Venta</option><option>Alquiler</option></select></label>
+        <label><span class="lbl">Distrito</span><select class="sel" data-filter="distrito"></select></label>
+        <label style="grid-column:span 2"><span class="lbl">Propiedad</span><select class="sel" data-filter="prop"></select></label>
+        <div style="display:flex; align-items:flex-end"><button class="btn ghost" data-clear-filters>Limpiar filtros</button></div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi" data-kpi="capt"><div class="kpi-label"><span>Captaciones</span></div><div class="kpi-v">0</div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+      <div class="card kpi" data-kpi="leads"><div class="kpi-label"><span>Leads ventas</span></div><div class="kpi-v">0</div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+      <div class="card kpi" data-kpi="calif"><div class="kpi-label"><span>Calificados</span></div><div class="kpi-v">0</div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+      <div class="card kpi" data-kpi="visitas"><div class="kpi-label"><span>Visitas</span></div><div class="kpi-v">0</div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+      <div class="card kpi" data-kpi="rm"><div class="kpi-label"><span>Reservas / Minutas</span></div><div class="kpi-v">0</div><div class="kpi-money"></div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+      <div class="card kpi" data-kpi="ventas"><div class="kpi-label"><span>Ventas cerradas</span></div><div class="kpi-v">0</div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+      <div class="card kpi" data-kpi="camp"><div class="kpi-label"><span>Campañas activas</span></div><div class="kpi-v">0</div><div class="kpi-delta"></div><div class="kpi-sub"></div><div class="kpi-spark"></div></div>
+    </div>
+
+    <article class="card trend-hero" id="evolucion">
+      <div class="card-h">
+        <div><div class="eyebrow">Indicador clave · día por día</div><h3 class="big-h">Evolución diaria de captaciones y leads</h3><div class="sub"><span data-trend-range></span> · responde a los filtros de sede, periodo y avanzados</div></div>
+        <div class="series-toggles" aria-label="Series del gráfico">
+          <button class="stog on" data-series="leads"><i class="lg gold"></i>Leads ventas</button>
+          <button class="stog on" data-series="acq"><i class="lg green"></i>Leads captación</button>
+          <button class="stog on" data-series="caps"><i class="lg bar"></i>Captaciones</button>
+          <button class="stog" data-series="metaPEN"><i class="lg pen"></i>Inversión Meta PEN</button>
+          <button class="stog" data-series="metaUSD"><i class="lg usd"></i>Inversión Meta USD</button>
+        </div>
+      </div>
+      <div class="trend-stats" id="trend-stats"></div>
+      <div class="trend trend-box trend-big" id="trend"></div>
+      <div class="fnote">Pasa el cursor por el gráfico para ver el detalle de cada día. La inversión Meta es de la cuenta completa (no se separa por sede ni por agente) y PEN y USD se muestran por separado.</div>
+    </article>
+
+    <div class="funnels">
+      <article class="card funnel-card" data-funnel-card="capt">
+        <div class="card-h"><div><div class="eyebrow">Embudo 1</div><h3><span class="num-tag">1</span>Embudo de Captaciones</h3><div class="sub">Leads de captación → campaña activa · <span data-capt-monday></span></div></div><span class="ftotal" data-funnel-total="capt"></span></div>
+        <div class="funnel-v" data-funnel="capt"></div>
+        <div class="fnote">* «Propiedad captada» cuenta las captaciones registradas en el periodo (incluye leads creados antes). Etapas 1–3: leads de captación creados en el periodo (Pazos). Etapas 5–6: estado actual en Monday de esas propiedades captadas. Las etapas no son una misma cohorte. Un «—» indica que la etapa supera a la anterior porque hay casos que avanzan sin pasar por ella.</div>
+      </article>
+      <article class="card funnel-card" data-funnel-card="leads">
+        <div class="card-h"><div><div class="eyebrow">Embudo 2</div><h3><span class="num-tag">2</span>Embudo de Leads (Ventas)</h3><div class="sub">Leads de venta creados en el periodo y la etapa más avanzada que alcanzaron</div></div><span class="ftotal" data-funnel-total="leads"></span></div>
+        <div class="funnel-v" data-funnel="leads"></div>
+        <div class="nocalif" data-nocalif></div>
+        <div style="margin-top:12px"><div class="lbl">Desglose por canal</div><div class="channels" data-channels></div></div>
+        <div class="fnote">Reservas y ventas del KPI incluyen movimientos de leads creados antes del periodo; el embudo solo sigue a los leads creados en el periodo.</div>
+      </article>
+    </div>
+
+    <section class="sec-head" id="meta-ads">
+      <div><div class="eyebrow">Meta Ads · dos cuentas publicitarias</div><h2>Inversión, campañas y rendimiento en Meta</h2><div class="sub">Fuente: herramienta API Meta propia · lectura 19-dic-2026 ~01:21, hora de Lima · PEN y USD nunca se suman</div></div>
+      <span class="pill-note" data-meta-periodo></span>
+    </section>
+    <div class="meta-grid">
+      <article class="card meta-acct" data-meta-acct="PEN"></article>
+      <article class="card meta-acct" data-meta-acct="USD"></article>
+      <article class="card roas-card">
+        <div class="card-h"><div><div class="eyebrow">Retorno</div><h3>ROAS</h3></div><span class="status-pill small st-pendiente">[pendiente]</span></div>
+        <div class="roas-big">[pendiente]</div>
+        <div class="roas-formula">Ingresos atribuidos ÷ inversión en anuncios</div>
+        <div class="roas-rows">
+          <div><span>Cuenta PEN</span><b>[pendiente]</b></div>
+          <div><span>Cuenta USD</span><b>[pendiente]</b></div>
+          <div><span>Fuente de ingresos</span><b class="amber">Sin conectar</b></div>
+        </div>
+        <div class="health-note">Se activará automáticamente al conectar la fuente de comisiones / ROI.</div>
+      </article>
+    </div>
+    <article class="card meta-table-card">
+      <div class="card-h">
+        <div><div class="eyebrow">Campañas</div><h3>Campañas en Meta · activas y con gasto en diciembre</h3><div class="sub" data-camp-count></div></div>
+        <div class="tbl-tools">
+          <div class="seg"><button data-macc="todas">Ambas</button><button data-macc="PEN">Cuenta PEN</button><button data-macc="USD">Cuenta USD</button></div>
+          <div class="seg"><button data-mst="todas">Todos los estados</button><button data-mst="Activa">Activas</button><button data-mst="Pausada">Pausadas</button></div>
+          <input type="search" class="date-in search-in" data-msearch placeholder="Buscar campaña…" aria-label="Buscar campaña">
+        </div>
+      </div>
+      <div class="tbl-scroll"><table class="history meta-table"><thead><tr><th>Campaña</th><th>Cuenta</th><th>Estado</th><th class="r">Gasto mes</th><th class="r">Leads mes</th><th class="r">CPL mes</th><th class="r">Gasto 7 días</th><th class="r">Leads 7 días</th><th>Último gasto</th></tr></thead><tbody id="meta-tbody"></tbody></table></div>
+    </article>
+
+    <section class="sec-head" id="pulso">
+      <div><div class="eyebrow">Marketing 3.0 · estado actual</div><h2>Pulso Operativo</h2><div class="sub">Campañas, grabaciones y colas de producción · <span data-ops-sede></span></div></div>
+      <span class="pill-note" data-pulso-alert></span>
+    </section>
+    <div class="pulso-grid">
+      <article class="card pulso-card" data-pulso="camp">
+        <div class="pulso-h"><h3>Campañas</h3><span class="pulso-tag">Monday</span></div>
+        <div class="pulso-main"><b class="green" data-ops="activas">0</b><span>activas</span><b class="amber" data-ops="standby">0</b><span>en standby</span></div>
+        <div class="pbar"><span class="green" data-pbar="activas"></span><span class="amber" data-pbar="standby"></span></div>
+        <div class="pulso-lines">
+          <div><span>Activas vs standby</span><b data-ops="act-ratio">—</b></div>
+          <div><span>Sin montar / borrador</span><b data-ops="sinmontar">0</b></div>
+          <div><span>Detenidas</span><b data-ops="detenidas">0</b></div>
+          <div><span>Finalizadas</span><b data-ops="finalizadas">0</b></div>
+          <div><span>Standby sin seguimiento anotado</span><b class="amber" data-ops="standby-sin">0</b></div>
+        </div>
+      </article>
+      <article class="card pulso-card" data-pulso="grab">
+        <div class="pulso-h"><h3>Grabaciones</h3><span class="pulso-tag">Pipeline</span></div>
+        <div class="pulso-main"><b class="gold" data-ops="agendadas">0</b><span>agendadas</span><b class="gold" data-ops="engrab">0</b><span>en grabación</span></div>
+        <div class="pbar"><span class="gold" data-pbar="grab"></span></div>
+        <div class="pulso-lines">
+          <div><span>En espera de agendar</span><b data-ops="espera">0</b></div>
+          <div><span>Captadas</span><b data-ops="captadas">0</b></div>
+          <div><span>En consulta con Diego Arévalo</span><b data-ops="consulta">0</b></div>
+        </div>
+      </article>
+      <article class="card pulso-card" data-pulso="av">
+        <div class="pulso-h"><h3>Cola Audiovisual</h3><span class="pulso-tag">Videos</span></div>
+        <div class="pulso-main"><b data-ops="av-abierta">0</b><span>en cola abierta</span><b class="green" data-ops="av-lanzar">0</b><span>listos para lanzar</span></div>
+        <div class="pbar stack" data-stack="av"></div>
+        <div class="pulso-lines">
+          <div><span>Pendiente / agendado</span><b data-ops="av-pend">0</b></div>
+          <div><span>En edición</span><b data-ops="av-edit">0</b></div>
+          <div><span>Cambios pedidos / corregido</span><b class="amber" data-ops="av-cambios">0</b></div>
+          <div><span>Listo para aprobar</span><b data-ops="av-aprobar">0</b></div>
+          <div><span>Por confirmar</span><b data-ops="av-conf">0</b></div>
+        </div>
+      </article>
+      <article class="card pulso-card" data-pulso="di">
+        <div class="pulso-h"><h3>Cola Diseño</h3><span class="pulso-tag">Piezas</span></div>
+        <div class="pulso-main"><b data-ops="di-abierta">0</b><span>en cola abierta</span><b class="green" data-ops="di-lanzar">0</b><span>listas para lanzar</span></div>
+        <div class="pbar stack" data-stack="di"></div>
+        <div class="pulso-lines">
+          <div><span>Pendiente</span><b data-ops="di-pend">0</b></div>
+          <div><span>En diseño</span><b data-ops="di-diseno">0</b></div>
+          <div><span>Hay que cambiar / corregido</span><b class="amber" data-ops="di-cambios">0</b></div>
+          <div><span>Listo para aprobar</span><b data-ops="di-aprobar">0</b></div>
+          <div><span>Por confirmar</span><b data-ops="di-conf">0</b></div>
+        </div>
+      </article>
+    </div>
+    <div class="bottlenecks card" id="cuellos">
+      <div class="lbl">Cuellos de botella detectados</div>
+      <div class="bn-list" data-bn></div>
+    </div>
+
+    <section class="sec-head" id="salud">
+      <div><div class="eyebrow">Pazos × Monday × Meta Ads</div><h2>Salud de Datos · multifuente</h2><div class="sub">Cruce del estado de cada fuente · <span data-ops-sede></span></div></div>
+    </section>
+    <article class="card health health-multi">
+      <div class="src-grid">
+        <div class="src-col">
+          <div class="src-h"><b>Pazos</b><span>Fuente de verdad</span></div>
+          <div class="health-row"><div class="health-top"><span>Disponibles sin precio (sin encargo activo)</span><b><span data-health="sinprecio">0</span> / <span data-health="disp">0</span></b></div><div class="hbar"><span class="amber" data-health-bar="sinprecio"></span></div></div>
+          <div class="health-row"><div class="health-top"><span>Disponibles sin actualizar hace más de 30 días</span><b><span data-health="sinact">0</span> / <span data-health="disp">0</span></b></div><div class="hbar"><span class="red" data-health-bar="sinact"></span></div></div>
+          <div class="src-line"><span>Disponibles sin agente asignado</span><b data-health="sinagente">0</b></div>
+        </div>
+        <div class="src-col">
+          <div class="src-h"><b>Monday</b><span>Marketing 3.0</span></div>
+          <div class="src-line"><span>Descalces de estado Pazos / Monday</span><b class="red" data-health="descalces">0</b></div>
+          <div class="src-line"><span>Posibles diferencias de agente</span><b class="amber" data-health="agdif">0</b></div>
+          <div class="src-line"><span>Campañas en standby sin seguimiento anotado</span><b class="amber">33 / 38</b></div>
+          <div class="src-line"><span>Standby que siguen activas en Meta</span><b class="green">0</b></div>
+        </div>
+        <div class="src-col">
+          <div class="src-h"><b>Meta Ads</b><span>Ambas cuentas · cruce global</span></div>
+          <div class="src-line"><span>Activas en Meta, no activas en Monday, con gasto 7 días</span><b class="red" data-hm="a">0</b></div>
+          <div class="src-line"><span>Activas en Meta con gasto y 0 leads (7 días)</span><b class="amber" data-hm="b">0</b></div>
+          <div class="src-line"><span>Activas en Meta sin fila en Monday, con gasto 7 días</span><b class="amber" data-hm="c">0</b></div>
+          <div class="src-line"><span>Activas en Meta, propiedad no disponible en Pazos</span><b class="amber" data-hm="d">0</b></div>
+          <div class="src-line"><span>Activas en Monday pero pausadas en Meta</span><b class="amber" data-hm="e">0</b></div>
+          <div class="src-line"><span>Activas en Meta sin fila en Monday, sin gasto en dic</span><b data-hm="f">0</b></div>
+        </div>
+        <div class="src-col future"><div class="src-h"><b>Portales</b><span>Próxima fuente</span></div><div class="future-body">Espacio reservado para cruzar publicaciones y leads de Urbania, Adondevivir, Properati y Facebook Marketplace.</div></div>
+        <div class="src-col future"><div class="src-h"><b>TikTok</b><span>Próxima fuente</span></div><div class="future-body">Espacio reservado para cruzar campañas, inversión y leads de TikTok.</div></div>
+      </div>
+      <details class="meta-findings"><summary>Ver detalle del cruce Meta × Monday × Pazos</summary><div class="tbl-scroll"><table class="history"><thead><tr><th>Hallazgo</th><th>Campaña</th><th>Cuenta</th><th class="r">Gasto 7 días</th><th class="r">Leads 7 días</th><th>Monday</th><th>Pazos</th></tr></thead><tbody id="findings-tbody"></tbody></table></div></details>
+      <div class="health-note">Las métricas dependen de que los agentes y PS mantengan actualizada la información en Pazos. Pazos es la fuente de verdad del estado y del agente vigente.</div>
+    </article>
+    <div class="foot">Datos de Pazos (export del 18-dic-2026 23:36, hora de Lima), Monday Marketing 3.0 (18-dic ~23:50) y Meta Ads de ambas cuentas (lectura 19-dic-2026 ~01:21). «Hoy» = 18-dic, último día completo. Tablero en producción · Dirección GCN.</div>
+  </section>
+
+  
+  <section class="view" data-view="decisiones">
+    <div class="opt-head">
+      <div class="eyebrow">Mesa directiva · alimentada por Analítica y Control de Pauta</div>
+      <h2>Tablero de Decisiones</h2>
+      <p>Cada decisión llega con diagnóstico real, métricas, método, proyección y opciones propuestas (A/B/C), más un <strong>campo libre obligatorio</strong> para escribir una opción personalizada distinta. Solo se ejecuta cuando Eduardo García, Diego Arévalo o Gonzalo Cavero aprueban.</p>
+    </div>
+    <div class="opt-toolbar">
+      <div class="seg">
+        <button data-opt-estado="todos" class="active">Todas <span data-opt-count="todos">0</span></button>
+        <button data-opt-estado="pendiente">Pendientes <span data-opt-count="pendiente">0</span></button>
+        <button data-opt-estado="aprobada">Aprobadas <span data-opt-count="aprobada">0</span></button>
+        <button data-opt-estado="ejecucion">En ejecución <span data-opt-count="ejecucion">0</span></button>
+        <button data-opt-estado="descartada">Descartadas <span data-opt-count="descartada">0</span></button>
+      </div>
+      <div class="seg">
+        <button data-opt-cat="todas" class="active">Todas las categorías</button>
+        <button data-opt-cat="pauta">Pauta / Presupuesto</button>
+        <button data-opt-cat="creativa">Renovación Creativa</button>
+        <button data-opt-cat="salud">Salud de Datos / Pazos</button>
+      </div>
+      <select class="sel" id="opt-sede" aria-label="Sede"><option value="todas">Todas las sedes</option><option value="lima">Lima</option><option value="aqp">Arequipa</option></select>
+      <select class="sel" id="opt-dir" aria-label="Director"><option value="todos">Todos los directores</option><option>Eduardo García</option><option>Diego Arévalo</option><option>Gonzalo Cavero</option></select>
+    </div>
+    <div class="opt-board optwrap" id="opt-board"></div>
+    <div class="card hist-card">
+      <div class="card-h"><div><div class="eyebrow">Registro en vivo</div><h3>Historial de decisiones</h3><div class="sub">Hora de Lima · guarda tanto opciones propuestas como decisiones personalizadas</div></div></div>
+      <table class="history"><thead><tr><th>Fecha y hora</th><th>Caso</th><th>Decisión</th><th>Quién</th><th>Opción / Instrucción registrada</th></tr></thead><tbody id="opt-history"></tbody></table>
+    </div>
+  </section>
+
+  <section class="view" data-view="pipeline">
+    <div class="opt-head">
+      <div class="eyebrow">Vista operativa en tiempo real · Pazos + Monday Marketing 3.0 + Meta Ads</div>
+      <h2>Pipeline · Propiedades</h2>
+      <p>Progreso visual de cada propiedad desde captación hasta lanzamiento. Escaneo rápido por etapas y portales; haz clic en cualquier fila para ver el detalle completo.</p>
+    </div>
+
+    <div class="pipe-kpis" id="pipe-kpis"></div>
+
+    <div class="pipe-bar">
+      <div class="pipe-bar-l">
+        <input type="search" class="date-in pipe-search" id="pipe-search" placeholder="Buscar propiedad, #ID Pazos, distrito o agente…" aria-label="Buscar propiedad">
+        <div class="pipe-chips" id="pipe-chips">
+          <button type="button" class="pipe-chip active" data-pchip="todas">Todas</button>
+          <button type="button" class="pipe-chip" data-pchip="urgentes">Urgentes</button>
+          <button type="button" class="pipe-chip" data-pchip="atraso">Con atraso</button>
+          <button type="button" class="pipe-chip" data-pchip="produccion">Falta video / piezas</button>
+          <button type="button" class="pipe-chip" data-pchip="portales">Falta portal</button>
+          <button type="button" class="pipe-chip" data-pchip="sin_pauta">Sin pauta / 0 leads</button>
+          <button type="button" class="pipe-chip" data-pchip="activas">Pauta activa</button>
+          <span class="pipe-chip-sep" aria-hidden="true"></span>
+          <button type="button" class="pipe-chip chip-warn" data-pchip="falta_voucher"><i class="cdot"></i>Falta voucher</button>
+          <button type="button" class="pipe-chip chip-warn" data-pchip="espera_aprob"><i class="cdot"></i>Esperando aprob. ads</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <select class="sel" id="pipe-agent" aria-label="Filtrar por agente">
+          <option value="todos">Todos los agentes</option>
+        </select>
+        <span class="muted" id="pipe-count" style="font-size:12px;white-space:nowrap"></span>
+      </div>
+    </div>
+
+    <div class="pipe-table-wrap">
+      <table class="pipe-tbl" aria-label="Pipeline de propiedades">
+        <thead>
+          <tr>
+            <th>Propiedad</th>
+            <th>Pazos</th>
+            <th>Grab.</th>
+            <th>Video</th>
+            <th>Piezas</th>
+            <th>Portales</th>
+            <th>Meta Ads</th>
+            <th class="th-chk" title="Voucher pagado">Voucher</th>
+            <th class="th-chk" title="Aprobación de Ads">Aprob. Ads</th>
+            <th>Foco</th>
+          </tr>
+        </thead>
+        <tbody id="pipe-tbody"></tbody>
+      </table>
+    </div>
+    <div class="pipe-legend">
+      <div class="pipe-legend-items">
+        <span><b style="color:var(--green)">✓</b> Listo / Activo</span>
+        <span><b style="color:var(--amber)">•</b> En curso / Agenda / Standby</span>
+        <span><b style="color:var(--muted2)">—</b> Pendiente</span>
+        <span><b style="color:var(--red)">!</b> Cambios / 0 leads / Alerta</span>
+        <span><b>Portales:</b> U Urbania · A Adondevivir · P Properati · M Marketplace</span>
+        <span><b>Voucher / Aprob. Ads:</b> <b style="color:var(--green)">✓</b> pagado / aprobado · <b style="color:var(--amber)">•</b> falta / en espera · <b style="color:var(--muted2)">—</b> aún no aplica</span>
+      </div>
+      <span>Haz clic en una fila para desplegar detalle</span>
+    </div>
+  </section>
+
+  <section class="view" data-view="proyectos">
+    <div class="opt-head">
+      <div class="eyebrow">Seguimiento ejecutivo conectado a Monday · Workspace Marketing 3.0</div>
+      <h2>Proyectos · Dirección</h2>
+      <p>Vista directiva de ancho completo con subtareas reales de Monday: <strong>Dirección de Marketing</strong> (7 proyectos, incluyendo el nuevo <em>Embudo de Captación de Propiedades</em>) y <strong>Dirección Tecnológica</strong> (15 proyectos: Fase 1 + Track 1 MVP Grok Bot + Track 2 Sistema Operativo GCN).</p>
+    </div>
+    <div class="opt-toolbar">
+      <div class="seg">
+        <button data-pdir="todas" class="active">Todos <span data-pcount="todas">22</span></button>
+        <button data-pdir="marketing">Dirección de Marketing <span data-pcount="marketing">7</span></button>
+        <button data-pdir="tecnologica">Dirección Tecnológica <span data-pcount="tecnologica">15</span></button>
+      </div>
+      <div class="seg">
+        <button data-pest="todos" class="active">Todos</button>
+        <button data-pest="En curso">En curso</button>
+        <button data-pest="Planificado">Próximos</button>
+        <button data-pest="Completado">Completados</button>
+        <button data-pest="aprob">Aprobación</button>
+      </div>
+      <input type="search" class="date-in search-in" data-psearch placeholder="Buscar proyecto, subtarea o responsable…" aria-label="Buscar proyecto">
+      <button type="button" class="btn" id="btn-toggle-all-subs">Expandir todas</button>
+    </div>
+    <div class="pkpis" id="p-kpis"></div>
+    <div class="track-wrap" id="p-tracks"></div>
+  </section>
+
+  <section class="view" data-view="equipo">
+    <div class="opt-head">
+      <div class="eyebrow">Talento humano + Arquitectura de 20 Bots GCN</div>
+      <h2>Equipo &amp; Bots</h2>
+      <p>Capacidad semanal real del equipo humano extraída de Monday (Audiovisual · Videos, Diseño · Piezas y tableros personales) + Oficina Virtual 2D en vivo de los 20 bots activos por cargo.</p>
+    </div>
+
+    <div class="sec-head" style="margin-top:8px">
+      <div><div class="eyebrow">Sección 1 · Datos reales Monday</div><h3>Equipo Humano · Rendimiento &amp; Capacidad Semanal</h3></div>
+      <div class="sub">Semáforo de carga: Disponible (&lt;45%) · Óptimo (45–74%) · Cargado (75–89%) · Saturado (≥90%)</div>
+    </div>
+    <div class="team-grid" id="human-team-grid"></div>
+
+    <div class="sec-head" style="margin-top:26px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><div class="eyebrow">Sección 2 · 20 Bots activos por cargo</div><h3>Oficina Virtual 2D · Ecosistema GCN</h3></div>
+      <div class="seg">
+        <button data-bot-view="office" class="active">Vista Oficina 2D</button>
+        <button data-bot-view="table">Vista Directorio / Tabla</button>
+      </div>
+    </div>
+    <div id="bots-office-container"></div>
+  </section>
+
+  
+
+  </main>
+  </div>
+</div>
+
+<div class="drawer-backdrop" data-drawer-close></div>
+<aside class="drawer" aria-label="Decisiones pendientes">
+  <div class="drawer-h"><div><div class="eyebrow">Decisiones</div><h3>Decisiones · <span data-pending-text>0 pendientes</span></h3></div><button class="x-btn" data-drawer-close aria-label="Cerrar">×</button></div>
+  <div class="drawer-body">
+    <div class="lbl">Decide como</div>
+    <div class="drawer-directors"></div>
+    <div class="drawer-list"></div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>

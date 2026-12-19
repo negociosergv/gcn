@@ -1,4 +1,5 @@
 import seedJson from "../data/seed.json";
+import v3 from "../data/v5/v3.json";
 import { sql } from "./db";
 import type { DecisionSeed, Snapshot } from "./types";
 
@@ -43,6 +44,36 @@ export async function ensureSeed() {
       JSON.stringify(item),
     ]);
   }
+  for (const item of v5DecisionSeeds()) {
+    await sql("insert into optimizaciones (id, payload) values ($1, $2::jsonb) on conflict (id) do nothing", [
+      item.id,
+      JSON.stringify(item),
+    ]);
+  }
+}
+
+function v5DecisionSeeds(): DecisionSeed[] {
+  const cases = (v3 as { cases?: Array<Record<string, unknown>> }).cases ?? [];
+  return cases.map((item) => {
+    const opciones = Array.isArray(item.opciones) ? item.opciones as Array<{ l?: string; t?: string }> : [];
+    const text = (letter: string) => opciones.find((opt) => opt.l === letter)?.t || letter;
+    const sede = item.sedeKey === "aqp" ? "arequipa" : "lima";
+    return {
+      id: String(item.id),
+      propiedad: String(item.titulo || item.id),
+      sede,
+      categoria: String(item.tipo || item.categoria || "Decisión"),
+      prioridad: String(item.tagClass || "Alta"),
+      campana: String(item.origen || ""),
+      pazos: null,
+      requiereEditorHumano: String(item.categoria) === "creativa",
+      analisis: String(item.diagnostico || item.resumen || ""),
+      metricas: Array.isArray(item.metricas) ? item.metricas.map((metric) => JSON.stringify(metric)) : [],
+      metodo: String(item.metodo || ""),
+      proyeccion: String(item.proyeccion || ""),
+      opciones: { A: text("A"), B: text("B"), C: text("C") },
+    };
+  });
 }
 
 export async function currentSeed(): Promise<{ seed: Snapshot; recibidoEn: string; origen: string }> {
@@ -122,6 +153,14 @@ export async function createOptimizacion(payload: DecisionSeed) {
      on conflict (id) do update set payload = excluded.payload`,
     [payload.id, JSON.stringify(payload)],
   );
+}
+
+export async function reopenOptimizacion(id: string) {
+  const rows = await sql<{ id: string }>(
+    "update optimizaciones set estado = 'abierta' where id = $1 returning id",
+    [id],
+  );
+  return rows[0] ?? null;
 }
 
 export async function recordDecision(input: {

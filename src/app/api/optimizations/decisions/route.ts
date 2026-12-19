@@ -1,7 +1,7 @@
 import { requireViewer, syncAuthorized, syncTokenConfigured, json } from "@/lib/auth";
 import { readJsonLimited } from "@/lib/http";
 import { formatLima } from "@/lib/lima";
-import { listDecisiones, listOptimizaciones, recordDecision } from "@/lib/store";
+import { listDecisiones, listOptimizaciones, recordDecision, reopenOptimizacion } from "@/lib/store";
 import { cleanText, isDirector } from "@/lib/validate";
 
 export const dynamic = "force-dynamic";
@@ -88,11 +88,12 @@ export async function POST(request: Request) {
   const statusRaw = cleanText(body.status, 20);
   const accionRaw = cleanText(body.accion, 20);
 
-  let status: "approved" | "dismissed" | null = null;
+  let status: "approved" | "dismissed" | "reopen" | null = null;
   if (statusRaw === "approved" || accionRaw === "aprobar") status = "approved";
   if (statusRaw === "dismissed" || accionRaw === "descartar") status = "dismissed";
-  if (statusRaw && statusRaw !== "approved" && statusRaw !== "dismissed") {
-    return json({ error: "El estado debe ser approved o dismissed." }, 400);
+  if (statusRaw === "reopen" || accionRaw === "reabrir") status = "reopen";
+  if (statusRaw && statusRaw !== "approved" && statusRaw !== "dismissed" && statusRaw !== "reopen") {
+    return json({ error: "El estado debe ser approved, dismissed o reopen." }, 400);
   }
   if (accionRaw && accionRaw !== "aprobar" && accionRaw !== "descartar" && accionRaw !== "pedir_ajuste") {
     return json({ error: "La acción no es válida." }, 400);
@@ -100,6 +101,11 @@ export async function POST(request: Request) {
 
   if (!optimizacionId || !isDirector(director) || !status) {
     return json({ error: "Indica la propuesta, el director y si se aprueba o se descarta." }, 400);
+  }
+  if (status === "reopen") {
+    const reopened = await reopenOptimizacion(optimizacionId);
+    if (!reopened) return json({ error: "No se encontró esa propuesta." }, 404);
+    return json({ ok: true, decisiones: await listOptimizaciones() });
   }
   if (status === "approved" && !customDecision && selected !== "A" && selected !== "B" && selected !== "C") {
     return json({ error: "Elige A, B, C o escribe una decisión personalizada." }, 400);

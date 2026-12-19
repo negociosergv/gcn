@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import "./v5.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tablero General de Gerencia · GCN",
+  title: "Dashboard Directivo · GCN",
   description: "Tablero ejecutivo de Gerencia de Global CEO Net. Corte comercial y de pauta para Lima y Arequipa.",
   icons: { icon: "/favicon.png" },
 };
