@@ -15,10 +15,12 @@ La base local usa PGlite en `.pglite/`. En publicación se usa Postgres.
 
 El tablero pide la contraseña `GCN_DASHBOARD_PASSWORD`. Tras ingresarla, la sesión queda en una cookie `HttpOnly`.
 
+La publicación guarda snapshots y decisiones en Postgres. En local se usa PGlite.
+
 ## Sincronización
 
 Los bots usan el token `GCN_SYNC_TOKEN`:
 
-- `POST /api/sync/snapshot`
+- `POST /api/sync/snapshot` (hasta 5 MB, schema v1 o v4)
 - `POST /api/optimizations`
 - `GET /api/optimizations/decisions`

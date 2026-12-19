@@ -1,4 +1,4 @@
-import type { Accion, Director, OptimizacionSeed } from "./types";
+import type { Accion, DecisionSeed, Director } from "./types";
 
 export const DIRECTORES: Director[] = ["Eduardo García", "Diego Arévalo", "Gonzalo Cavero"];
 export const ACCIONES: Accion[] = ["aprobar", "pedir_ajuste", "descartar"];
@@ -16,13 +16,13 @@ export function cleanText(value: unknown, max: number) {
   return value.replace(/\s+/g, " ").trim().slice(0, max);
 }
 
-export function parseOptimizacion(body: unknown): OptimizacionSeed | null {
+export function parseOptimizacion(body: unknown): DecisionSeed | null {
   if (!body || typeof body !== "object") return null;
   const item = body as Record<string, unknown>;
   const id = cleanText(item.id, 80);
   const propiedad = cleanText(item.propiedad, 180);
   const sede = item.sede === "lima" || item.sede === "arequipa" ? item.sede : null;
-  const tipo = cleanText(item.tipo, 80);
+  const tipo = cleanText(item.categoria ?? item.tipo, 80);
   const prioridad = cleanText(item.prioridad, 40);
   const analisis = cleanText(item.analisis, 2000);
   const metodo = cleanText(item.metodo, 2000);
@@ -40,7 +40,7 @@ export function parseOptimizacion(body: unknown): OptimizacionSeed | null {
     id,
     propiedad,
     sede,
-    tipo,
+    categoria: tipo,
     prioridad: prioridad || "Media",
     campana: cleanText(item.campana, 180),
     pazos: cleanText(item.pazos, 40) || null,

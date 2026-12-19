@@ -6,14 +6,7 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 8;
 
-const attempts = globalThis as unknown as {
-  loginFailures?: Map<string, number[]>;
-};
-
-function failures() {
-  attempts.loginFailures ??= new Map();
-  return attempts.loginFailures;
-}
+export const LOGIN_GATE_COOKIE = "gcn_login_gate";
 
 export function dashboardPassword() {
   return process.env.GCN_DASHBOARD_PASSWORD?.trim() ?? "";
@@ -33,28 +26,45 @@ export function passwordMatches(provided: string) {
   return timingSafeEqual(digest(provided), digest(expected));
 }
 
-function clientKey(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip")?.trim() || "local";
+function readCookie(request: Request, name: string) {
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return rest.join("=");
+  }
+  return "";
 }
 
-export function loginBlocked(request: Request) {
-  const key = clientKey(request);
-  const now = Date.now();
-  const recent = (failures().get(key) ?? []).filter((stamp) => now - stamp < LOGIN_WINDOW_MS);
-  failures().set(key, recent);
-  return recent.length >= LOGIN_MAX_FAILURES;
+export function loginGateId(request: Request) {
+  const existing = readCookie(request, LOGIN_GATE_COOKIE).trim();
+  if (/^[a-f0-9]{32}$/.test(existing)) return { id: existing, created: false };
+  return { id: randomBytes(16).toString("hex"), created: true };
 }
 
-export function recordLoginFailure(request: Request) {
-  const key = clientKey(request);
-  const recent = failures().get(key) ?? [];
-  recent.push(Date.now());
-  failures().set(key, recent);
+export function loginGateCookie(id: string) {
+  const secure = process.env.NODE_ENV === "production" || (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
+  return `${LOGIN_GATE_COOKIE}=${id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400${secure ? "; Secure" : ""}`;
 }
 
-export function clearLoginFailures(request: Request) {
-  failures().delete(clientKey(request));
+export async function loginBlocked(gateId: string) {
+  const since = new Date(Date.now() - LOGIN_WINDOW_MS).toISOString();
+  const rows = await sql<{ n: string }>(
+    "select count(*)::text as n from login_attempts where gate_id = $1 and attempted_at >= $2::timestamptz",
+    [gateId, since],
+  );
+  const globalRows = await sql<{ n: string }>(
+    "select count(*)::text as n from login_attempts where attempted_at >= $1::timestamptz",
+    [since],
+  );
+  return Number(rows[0]?.n ?? 0) >= LOGIN_MAX_FAILURES || Number(globalRows[0]?.n ?? 0) >= 40;
+}
+
+export async function recordLoginFailure(gateId: string) {
+  await sql("insert into login_attempts (gate_id) values ($1)", [gateId]);
+}
+
+export async function clearLoginFailures(gateId: string) {
+  await sql("delete from login_attempts where gate_id = $1", [gateId]);
 }
 
 async function signingSecret() {
@@ -75,12 +85,7 @@ function sign(secret: string, payload: string) {
 }
 
 function cookieValue(request: Request) {
-  const header = request.headers.get("cookie") ?? "";
-  for (const part of header.split(";")) {
-    const [name, ...rest] = part.trim().split("=");
-    if (name === SESSION_COOKIE) return rest.join("=");
-  }
-  return "";
+  return readCookie(request, SESSION_COOKIE);
 }
 
 export async function hasDashboardSession(request: Request) {

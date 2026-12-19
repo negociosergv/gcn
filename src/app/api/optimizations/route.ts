@@ -1,4 +1,5 @@
 import { requireViewer, syncAuthorized, syncTokenConfigured, json } from "@/lib/auth";
+import { readJsonLimited } from "@/lib/http";
 import { createOptimizacion, listOptimizaciones } from "@/lib/store";
 import { parseOptimizacion } from "@/lib/validate";
 
@@ -17,11 +18,9 @@ export async function POST(request: Request) {
   if (!syncAuthorized(request)) {
     return json({ error: "No autorizado." }, 401);
   }
-  const length = Number(request.headers.get("content-length") ?? "0");
-  if (length > 200_000) return json({ error: "El cuerpo es demasiado grande." }, 413);
-
-  const body = await request.json().catch(() => null);
-  const payload = parseOptimizacion(body);
+  const parsed = await readJsonLimited(request, 200_000);
+  if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
+  const payload = parseOptimizacion(parsed.value);
   if (!payload) {
     return json({ error: "La propuesta no tiene el formato esperado." }, 400);
   }
