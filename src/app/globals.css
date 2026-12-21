@@ -1,0 +1,45 @@
+.boot { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #060911; color: #e8edf7; }
+.acceso {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  color: #e8eef8;
+  background:
+    linear-gradient(rgba(5, 9, 18, 0.62), rgba(5, 9, 18, 0.85)),
+    url("/login-city.jpg") center / cover no-repeat;
+}
+.acceso-card {
+  width: min(420px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 28px 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(8, 14, 26, 0.62);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+}
+.acceso-card img { width: 108px; height: auto; display: block; }
+.acceso-card h1 { margin: 0; font-size: 26px; text-align: center; letter-spacing: -0.03em; }
+.acceso-sub { margin: 0; color: rgba(232, 238, 248, 0.62); letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.acceso-label { width: 100%; color: rgba(232, 238, 248, 0.7); font-size: 13px; }
+.acceso-field { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 0 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); }
+.acceso-field input { width: 100%; border: 0; background: transparent; padding: 12px 0; outline: none; color: #e8eef8; }
+.acceso-lock { color: #d4af37; display: grid; }
+.acceso-eye { border: 0; background: transparent; color: rgba(232, 238, 248, 0.7); padding: 0; }
+.acceso-enter {
+  width: 100%;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #07140f;
+  background: linear-gradient(135deg, #d4af37, #10b981);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.acceso-enter:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.acceso-enter:disabled { opacity: 0.55; transform: none; }
+.acceso-error { margin: 0; color: #fca5a5; font-size: 14px; }
