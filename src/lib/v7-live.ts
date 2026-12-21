@@ -51,6 +51,75 @@ function snapshotCorte(snapshot: Snapshot, blocks: Record<BlockName, unknown>) {
   return dates.filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort().at(-1) ?? null;
 }
 
+function asNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function mondayHealth(value: unknown) {
+  const src = asRecord(value);
+  if (!src) return null;
+  const next: Record<string, unknown> = { ...src };
+  const standby = asRecord(src.standby);
+  const descalces =
+    asNumber(src.descalces) ??
+    asNumber(src.descalces_estado_con_pazos) ??
+    asNumber(src.descalces_estado_pazos_monday);
+  if (descalces != null) {
+    next.descalces = descalces;
+    next.descalces_estado_con_pazos = descalces;
+    next.descalces_estado_pazos_monday = descalces;
+  }
+  const standbyTotal = asNumber(src.standby) ?? asNumber(standby?.total) ?? asNumber(src.standby_total);
+  const standbySin =
+    asNumber(standby?.sin_seguimiento_anotado) ??
+    asNumber(src.standby_sin_seguimiento) ??
+    asNumber(src.sin_seguimiento_anotado);
+  if (standbyTotal != null) {
+    next.standby_total = standbyTotal;
+    if (standby) next.standby = { ...standby, total: standbyTotal };
+    else if (asNumber(src.standby) != null) next.standby = standbyTotal;
+    else next.standby = { total: standbyTotal };
+  }
+  if (standbySin != null) {
+    next.standby_sin_seguimiento = standbySin;
+    const current = asRecord(next.standby);
+    if (current) next.standby = { ...current, sin_seguimiento_anotado: standbySin };
+  }
+  return next;
+}
+
+function metaHealth(value: unknown) {
+  const src = asRecord(value);
+  if (!src) return null;
+  const next: Record<string, unknown> = { ...src };
+  const resumen = asRecord(src.resumen);
+  if (resumen) next.resumen = { ...resumen };
+  const definiciones = asRecord(src.definiciones);
+  if (definiciones) next.definiciones = { ...definiciones };
+  return next;
+}
+
+function corteLabel(corte: string | null) {
+  if (!corte || !/^\d{4}-\d{2}-\d{2}$/.test(corte)) return null;
+  const months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const month = months[Number(corte.slice(5, 7)) - 1];
+  if (!month) return null;
+  return `${Number(corte.slice(8, 10))}-${month}-${corte.slice(0, 4)}`;
+}
+
+export function shellWithCorte(shell: string, corte: string | null) {
+  const label = corteLabel(corte);
+  const corteText = label ? `Corte ${label}, hora de Lima` : "Corte del último snapshot, hora de Lima";
+  const foot = `Datos de Pazos, Monday Marketing 3.0 y Meta Ads de ambas cuentas. ${corteText}.`;
+  const meta = `Fuente: herramienta API Meta propia · ${corteText} · PEN y USD nunca se suman`;
+  return shell
+    .replace(/<div class="foot">[\s\S]*?<\/div>/, `<div class="foot">${foot}</div>`)
+    .replace(
+      /(<section class="sec-head" id="meta-ads">[\s\S]*?<div class="sub">)[\s\S]*?(<\/div>)/,
+      `$1${meta}$2`,
+    );
+}
+
 function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot) {
   if (snapshot.version !== "v7") return;
 
@@ -75,8 +144,13 @@ function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot)
   if (snapshot.metricas_financieras) nextFin.fin = snapshot.metricas_financieras;
   if (snapshot.salud_datos_multifuente) {
     nextFin.salud = snapshot.salud_datos_multifuente;
+    const salud = asRecord(snapshot.salud_datos_multifuente);
     const nextV2 = asRecord(blocks.v2) ?? {};
     nextV2.salud = snapshot.salud_datos_multifuente;
+    const mondaySalud = mondayHealth(salud?.monday);
+    if (mondaySalud) nextV2.salud_monday = mondaySalud;
+    const metaSalud = metaHealth(salud?.meta_ads);
+    if (metaSalud) nextV2.salud_meta = metaSalud;
     blocks.v2 = nextV2;
   }
   const meta = asRecord(snapshot.meta_ads);
@@ -101,6 +175,8 @@ function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot)
     blocks.v2 = nextV2;
   }
   if (typeof snapshot.generado === "string") nextFin.corte = snapshot.generado;
+  const mondayAprob = asRecord(snapshot.monday);
+  if (mondayAprob?.aprobaciones_reales != null) nextFin.aprob = mondayAprob.aprobaciones_reales;
   blocks.fin = nextFin;
 
   const nextData = asRecord(blocks.data) ?? {};
