@@ -8,7 +8,8 @@
 /* ===== GCN · Núcleo compartido de datos, filtros, decisiones y utilidades ===== */
 const D = window.GCN_DATA;
 const DICT = D.dicts;
-const REF = '2026-12-18';
+const CORTE = (D && typeof D.corte === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(D.corte)) ? D.corte : '2026-12-19';
+const REF = CORTE;
 const MIN_DATE = '2026-11-01';
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
@@ -27,9 +28,10 @@ function daysBetween(a,b){ return Math.round((parseD(b)-parseD(a))/864e5)+1; }
 function labelD(s){ const d=parseD(s); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
 function rangeDays(a,b){ const out=[]; for(let d=a; d<=b; d=addDays(d,1)) out.push(d); return out; }
 
-const F = { sede:'todas', period:'mes', from:'2026-12-01', to:'2026-12-19', canal:'', fuente:'', agente:'', op:'', distrito:'', prop:'' };
-const PERIODS = { hoy:['2026-12-19','2026-12-19'], '7d':['2026-12-13','2026-12-19'], '18d':['2026-12-01','2026-12-19'], mes:['2026-12-01','2026-12-19'], nov:['2026-11-01','2026-11-30'] };
-const PERIOD_LABEL = { hoy:'Hoy · 19 dic', '7d':'Últimos 7 días (13–19 dic)', '18d':'Mes · 1–19 dic', mes:'Mes · 1–19 dic', nov:'Noviembre completo', custom:'Rango personalizado' };
+const MES_DESDE = CORTE.slice(0, 8) + '01';
+const F = { sede:'todas', period:'mes', from:MES_DESDE, to:CORTE, canal:'', fuente:'', agente:'', op:'', distrito:'', prop:'' };
+const PERIODS = { hoy:[CORTE, CORTE], '7d':[addDays(CORTE, -6), CORTE], '18d':[MES_DESDE, CORTE], mes:[MES_DESDE, CORTE], nov:['2026-11-01','2026-11-30'] };
+const PERIOD_LABEL = { hoy:'Hoy · ' + labelD(CORTE), '7d':'Últimos 7 días (' + labelD(addDays(CORTE, -6)) + '–' + labelD(CORTE) + ')', '18d':'Mes · 1–' + labelD(CORTE), mes:'Mes · 1–' + labelD(CORTE), nov:'Noviembre completo', custom:'Rango personalizado' };
 function setPeriod(p){ F.period=p; if(PERIODS[p]){ [F.from,F.to]=PERIODS[p]; } }
 function prevRange(){
   if(F.from==='2026-12-01' && F.to.startsWith('2026-12-')){
@@ -86,8 +88,23 @@ function compute(from=F.from, to=F.to){
   const camps = D.campanas.filter(c => F.sede==='todas' || (F.sede==='lima'? c.s===0 : c.s===1));
   const campActivas = camps.filter(c => c.e==='Activa').length;
   const campStandby = camps.filter(c => c.e==='En standby').length;
-  return { sales, acq, caps, leads, capt, byCh, byChAcq, resN: res.length, minN: mins.length, rmN: rmLeads.size, rmUSD, rmPEN, rmSin,
+  const result = { sales, acq, caps, leads, capt, byCh, byChAcq, resN: res.length, minN: mins.length, rmN: rmLeads.size, rmUSD, rmPEN, rmSin,
     venN: ven.length, venUSD, venPEN, serie, days, campActivas, campStandby, campsN: camps.length };
+  return applySnapshotSales(result, from, to);
+}
+function applySnapshotSales(result, from, to){
+  const mes = window.GCN_V7_FIN && window.GCN_V7_FIN.fin && window.GCN_V7_FIN.fin.periodos && window.GCN_V7_FIN.fin.periodos.mes;
+  if(!mes || typeof mes.ventas_count !== 'number') return result;
+  const unfiltered = F.sede==='todas' && !F.canal && !F.fuente && !F.agente && !F.op && !F.distrito && !F.prop;
+  const desde = mes.desde || MES_DESDE;
+  const hasta = mes.hasta || CORTE;
+  if(!unfiltered || from !== desde || to !== hasta) return result;
+  result.venN = mes.ventas_count;
+  if(typeof mes.ventas_usd === 'number'){
+    result.venUSD = { n: mes.ventas_count, suma: mes.ventas_usd };
+    result.venPEN = { n: 0, suma: 0 };
+  }
+  return result;
 }
 function computePrev(){ const [a,b]=prevRange(); if(a < MIN_DATE) return null; return compute(a,b); }
 
@@ -376,6 +393,7 @@ function syncFilterUI(){
   renderChips();
 }
 function initFilters(){
+  $$('[data-from],[data-to]').forEach(i => { i.max = REF; });
   $$('[data-sede]').forEach(b => b.addEventListener('click', () => { F.sede=b.dataset.sede; F.distrito=''; F.prop=''; syncFilterUI(); renderAll(); }));
   $$('[data-period]').forEach(b => b.addEventListener('click', () => { setPeriod(b.dataset.period); syncFilterUI(); renderAll(); }));
   const applyRange = () => {
@@ -383,6 +401,7 @@ function initFilters(){
     const f = fi.value, t = ti.value; if(!f || !t) return;
     let a=f, b=t; if(a>b) [a,b]=[b,a];
     if(a<MIN_DATE) a=MIN_DATE; if(b>REF) b=REF;
+    $$('[data-from],[data-to]').forEach(i => { i.max = REF; });
     F.from=a; F.to=b; F.period='custom'; syncFilterUI(); renderAll();
   };
   $$('[data-from],[data-to]').forEach(i => i.addEventListener('change', applyRange));
@@ -546,9 +565,9 @@ const CURSYM = { PEN:'S/', USD:'US$' };
 
 /* --- Periodo Meta según filtros --- */
 function metaWindow(){
-  if(F.period==='hoy') return {key:'hoy', label:'Hoy · 19 dic', from:'2026-12-18', to:'2026-12-18'};
-  if(F.period==='7d') return {key:'u7', label:'Últimos 7 días · 12–18 dic', from:'2026-12-12', to:'2026-12-18'};
-  if(F.from==='2026-12-01' && F.to==='2026-12-19') return {key:'mes', label:'Mes · 1–19 dic', from:F.from, to:F.to};
+  if(F.period==='hoy') return {key:'hoy', label:'Hoy · ' + labelD(CORTE), from:CORTE, to:CORTE};
+  if(F.period==='7d') return {key:'u7', label:'Últimos 7 días · ' + labelD(addDays(CORTE, -6)) + '–' + labelD(CORTE), from:addDays(CORTE, -6), to:CORTE};
+  if(F.from===MES_DESDE && F.to===CORTE) return {key:'mes', label:'Mes · 1–' + labelD(CORTE), from:F.from, to:F.to};
   if(F.from==='2026-11-01' && F.to==='2026-11-30') return {key:'nov', label:'Noviembre completo', from:F.from, to:F.to};
   return {key:'custom', label:'Rango · '+labelD(F.from)+' – '+labelD(F.to), from:F.from, to:F.to};
 }
@@ -669,7 +688,7 @@ function renderMeta(){
       + '<div class="meta-main"><div><span>Inversión · '+esc(w.label)+'</span><b class="gold">'+money2(p.inversion,cur)+'</b></div>'
       + '<div class="meta-side"><div><span>Leads Meta</span><b>'+fmt(p.leads_meta)+'</b></div><div><span>CPL</span><b>'+money2(p.cpl,cur)+'</b></div></div></div>'
       + '<div class="meta-periods">'
-      + [['Hoy · 19 dic','hoy'],['7 días','u7'],['Dic · 1–19','mes'],['Nov completo','nov']].map(([lb,k]) => '<div class="'+(w.key===k?'sel':'')+'"><span>'+lb+'</span><b>'+money2(a.periodos[k].inversion,cur)+'</b><small>'+fmt(a.periodos[k].leads_meta)+' leads · CPL '+money2(a.periodos[k].cpl,cur)+'</small></div>').join('')
+      + [['Hoy · '+labelD(CORTE),'hoy'],['7 días','u7'],['Mes · 1–'+labelD(CORTE),'mes'],['Nov completo','nov']].map(([lb,k]) => '<div class="'+(w.key===k?'sel':'')+'"><span>'+lb+'</span><b>'+money2(a.periodos[k] ? a.periodos[k].inversion : null,cur)+'</b><small>'+fmt(a.periodos[k] ? a.periodos[k].leads_meta : 0)+' leads · CPL '+money2(a.periodos[k] ? a.periodos[k].cpl : null,cur)+'</small></div>').join('')
       + '</div>'
       + '<div class="meta-reach">'+(p.impresiones!=null ? '<span>Impresiones <b>'+fmt(p.impresiones)+'</b></span><span>Alcance <b>'+fmt(p.alcance)+'</b></span><span>Clics <b>'+fmt(p.clics)+'</b></span>' : '<span class="muted">Impresiones, alcance y clics: disponibles para Hoy, 7 días, Mes y Año</span>')+'</div>'
       + '<div class="meta-camps">'
@@ -1993,6 +2012,10 @@ window.__gcnBootCore = () => {
     const root = document.getElementById('fin-root');
     if(!root || !FIN.periodos) return;
     const p = FIN.periodos[finPeriod] || FIN.periodos.mes;
+    document.querySelectorAll('[data-fp]').forEach(btn => {
+      const periodo = FIN.periodos[btn.dataset.fp];
+      if(periodo && periodo.label) btn.textContent = periodo.label;
+    });
     const sub = document.getElementById('fin-sub');
     if(sub) sub.textContent = p.label + ' · ' + (FIN.tc_nota || '') + ' Los rubros contables aún sin hoja conectada se muestran como [pendiente].';
 
