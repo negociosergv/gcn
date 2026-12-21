@@ -18,8 +18,9 @@ export async function POST(request: Request) {
   if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
 
   const body = parsed.value;
-  const wrapped = Boolean(body && typeof body === "object" && "payload" in body);
-  const payload = wrapped ? (body as { payload: unknown }).payload : body;
+  const record = body && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
+  const wrapped = Boolean(record && ("payload" in record || "snapshot" in record));
+  const payload = record && "snapshot" in record ? record.snapshot : record && "payload" in record ? record.payload : body;
   if (!looksLikeSeed(payload)) {
     return json({ error: "El snapshot no tiene el formato v7 esperado." }, 400);
   }
@@ -29,8 +30,8 @@ export async function POST(request: Request) {
   }
 
   const bundleSource =
-    wrapped && body && typeof body === "object" && "bundle" in body
-      ? (body as { bundle: unknown }).bundle
+    record && "bundle" in record
+      ? record.bundle
       : payload && typeof payload === "object"
         ? ((payload as { bundle?: unknown; v7_bundle?: unknown; _v7_bundle?: unknown }).bundle
           ?? (payload as { v7_bundle?: unknown }).v7_bundle
@@ -40,6 +41,13 @@ export async function POST(request: Request) {
   if (bundleSource !== undefined) {
     bundle = normalizeBundle(bundleSource);
     if (!bundle) return json({ error: "El bundle v7 no tiene el formato esperado." }, 400);
+  }
+  const compact = record?.data_compact ?? record?.dataCompact;
+  if (compact !== undefined) {
+    if (!compact || typeof compact !== "object" || Array.isArray(compact) || !Array.isArray((compact as { events?: unknown }).events)) {
+      return json({ error: "data_compact no tiene el formato esperado." }, 400);
+    }
+    bundle = { ...(bundle ?? {}), data: compact };
   }
 
   const origen =
@@ -52,6 +60,6 @@ export async function POST(request: Request) {
     id: saved.id,
     syncedAt: saved.recibido_en,
     version: (payload as { version?: string }).version ?? null,
-    hasBundle: Boolean(bundle),
+    hasBundle: Boolean(bundle?.data),
   });
 }

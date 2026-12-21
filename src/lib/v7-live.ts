@@ -90,6 +90,10 @@ function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot)
   blocks.fin = nextFin;
 
   const nextData = asRecord(blocks.data) ?? {};
+  if (Array.isArray(meta?.serie_diaria_completa)) {
+    const currentMeta = Array.isArray(nextData.meta_daily) ? nextData.meta_daily : [];
+    if (meta.serie_diaria_completa.length >= currentMeta.length) nextData.meta_daily = meta.serie_diaria_completa;
+  }
   if (typeof snapshot.generado === "string") {
     const day = snapshot.generado.slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(day)) nextData.corte = day;
@@ -111,6 +115,7 @@ export async function loadV7Live() {
   blocks.data = nextData;
   return {
     ...blocks,
+    data_compact: blocks.data,
     syncedAt: stored.recibidoEn,
     syncedAtLabel: formatLima(stored.recibidoEn),
     generado: typeof stored.seed.generado === "string" ? stored.seed.generado : null,

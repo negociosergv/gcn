@@ -130,7 +130,12 @@ export async function currentStoredSnapshot(): Promise<StoredSnapshot & { raw: S
 }
 
 export async function saveSnapshot(payload: Snapshot, origen: string, bundle?: Record<string, unknown> | null) {
-  const stored = bundle ? { ...stripSnapshotInternals(payload), _v7_bundle: bundle } : stripSnapshotInternals(payload);
+  let nextBundle = bundle ?? null;
+  if (!nextBundle) {
+    const latest = await sql<{ payload: unknown }>("select payload from snapshots order by id desc limit 1");
+    nextBundle = latest[0] ? readStoredBundle(asObject<Snapshot>(latest[0].payload)) : null;
+  }
+  const stored = nextBundle ? { ...stripSnapshotInternals(payload), _v7_bundle: nextBundle } : stripSnapshotInternals(payload);
   const rows = await sql<{ id: number; recibido_en: string }>(
     "insert into snapshots (origen, payload) values ($1, $2::jsonb) returning id, recibido_en",
     [origen, JSON.stringify(stored)],
