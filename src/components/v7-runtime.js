@@ -724,7 +724,7 @@ function renderMetaTable(){
   const q = MF.q.toLowerCase();
   const list = V2.campanas.filter(c => (MF.acc==='todas'||c.moneda===MF.acc) && (MF.st==='todas'||c.estado===MF.st) && (!q || c.nombre.toLowerCase().includes(q)))
     .sort((a,b) => (b.gasto_mes||0)-(a.gasto_mes||0));
-  $$('[data-camp-count]').forEach(e => e.textContent = list.length + ' campañas · ordenadas por gasto del mes (1–18 dic)');
+  $$('[data-camp-count]').forEach(e => e.textContent = list.length + ' campañas · ordenadas por gasto del mes (1–' + labelD(CORTE) + ')');
   tb.innerHTML = list.length ? list.map(c => '<tr class="'+(c.alerta_gasto_sin_leads?'warn':'')+'"><td>'+esc(c.nombre)+(c.alerta_gasto_sin_leads?' <span class="mini-alert">gasto sin leads</span>':'')+'</td><td><span class="cur-badge small '+c.moneda.toLowerCase()+'">'+c.moneda+'</span></td><td><span class="status-pill small '+(c.estado==='Activa'?'st-aprobada':'st-descartada')+'">'+esc(c.estado)+'</span></td>'
     + '<td class="r">'+money2(c.gasto_mes,c.moneda)+'</td><td class="r">'+fmt(c.leads_mes)+'</td><td class="r">'+(c.leads_mes? money2(c.cpl_mes,c.moneda) : '—')+'</td><td class="r">'+money2(c.gasto_7d,c.moneda)+'</td><td class="r">'+fmt(c.leads_7d)+'</td><td>'+(c.ultimo_gasto? labelD(c.ultimo_gasto) : '—')+'</td></tr>').join('')
     : '<tr><td colspan="9" class="muted">No hay campañas con estos filtros.</td></tr>';
@@ -748,7 +748,9 @@ function renderPulso(){
   const act = ce('Activa'), stb = ce('En standby');
   set('activas', act); set('standby', stb); set('finalizadas', ce('Finalizada')); set('sinmontar', ce('Sin montar')+ce('Borrador en pausa')); set('detenidas', ce('Detenido'));
   set('act-ratio', (act+stb) ? Math.round(act/(act+stb)*100)+'% activas' : '—');
-  const sb = V2.salud_monday.standby; set('standby-sin', sb.sin_seguimiento_anotado);
+  const sbRaw = V2.salud_monday && V2.salud_monday.standby;
+  const sb = (sbRaw && typeof sbRaw === 'object') ? sbRaw : { total: Number(sbRaw)||Number(V2.salud_monday && V2.salud_monday.standby_total)||0, sin_seguimiento_anotado: Number(V2.salud_monday && (V2.salud_monday.standby_sin_seguimiento ?? V2.salud_monday.sin_seguimiento_anotado))||0 };
+  set('standby-sin', sb.sin_seguimiento_anotado);
   const tot = act+stb || 1;
   const pb = (k,v) => $$('[data-pbar="'+k+'"]').forEach(el => el.style.width = v.toFixed(1)+'%');
   pb('activas', act/tot*100); pb('standby', stb/tot*100);
@@ -911,9 +913,21 @@ function renderDashboard(c, p){
   renderProyectos();
   renderDrawerProy();
 }
+function corteLargo(iso){
+  if(!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  return Number(iso.slice(8, 10)) + '-' + MONTHS[Number(iso.slice(5, 7)) - 1] + '-' + iso.slice(0, 4);
+}
+function applyCorteCopy(){
+  const label = corteLargo(CORTE);
+  if(!label) return;
+  const foot = document.querySelector('.foot');
+  if(foot) foot.textContent = 'Datos de Pazos, Monday Marketing 3.0 y Meta Ads de ambas cuentas. Corte ' + label + ', hora de Lima.';
+  const metaSub = document.querySelector('#meta-ads .sub');
+  if(metaSub) metaSub.textContent = 'Fuente: herramienta API Meta propia · Corte ' + label + ', hora de Lima · PEN y USD nunca se suman';
+}
 window.__gcnBootCore = () => {
   initTheme(); loadDec(); loadPDec(); initFilters(); initDrawer(); initOptFilters(); initMetaTable(); initTrendToggles(); initProyFilters(); tickClock();
-  syncFilterUI(); renderAll(); initViews();
+  syncFilterUI(); renderAll(); initViews(); applyCorteCopy();
 };
 
 
@@ -1529,7 +1543,7 @@ window.__gcnBootCore = () => {
     const com = '<div class="fb fb-com"><div class="fb-k">Data comercial<small>'+(c ? e.leads_venta+' leads de venta' : 'Pazos')+'</small></div>'
       + '<div class="com-grid">'+cell('agendamientos','Agendamientos')+cell('visitas','Visitas')+cell('reservas','Reservas')+cell('cierres','Cierres')+'</div>'
       + '<div class="fb-note">'+(c
-          ? 'Fuente: Pazos (export 18-dic 23:36 Lima), histórico de la propiedad. Agendamientos = leads que pasaron por «Solicitaron Visita»; Visitas = «Visitaron», «Visitó y ofertó» o «Visitó y descartó»; Reservas = «Reserva»; Cierres = «Escritura pública (Vendido)».'
+          ? 'Fuente: Pazos (corte ' + labelD(CORTE) + ', hora de Lima), histórico de la propiedad. Agendamientos = leads que pasaron por «Solicitaron Visita»; Visitas = «Visitaron», «Visitó y ofertó» o «Visitó y descartó»; Reservas = «Reserva»; Cierres = «Escritura pública (Vendido)».'
           : '— / [pendiente]: sin registro por propiedad en Pazos para este ID.')+'</div></div>';
 
     const metaInfo = m.spend > 0 ? (m.label + (m.cpl ? (' · CPL ' + m.currency + ' ' + m.cpl) : '')) : m.label;
@@ -1938,6 +1952,17 @@ window.__gcnBootCore = () => {
     const sinAg = pz.sin_agente || 0;
     const mo = V7.salud.monday || {};
     const me = V7.salud.meta_ads || {};
+    const meRes = me.resumen || {};
+    const moStandby = (mo.standby && typeof mo.standby === 'object') ? mo.standby : {};
+    const descalces = mo.descalces_estado_pazos_monday ?? mo.descalces_estado_con_pazos ?? mo.descalces ?? 0;
+    const standbySin = mo.standby_sin_seguimiento ?? moStandby.sin_seguimiento_anotado ?? 0;
+    const standbyTotal = mo.standby_total ?? moStandby.total ?? (typeof mo.standby === 'number' ? mo.standby : 0);
+    const standbyMeta = mo.standby_activas_en_meta ?? moStandby.standby_pero_activas_en_meta ?? 0;
+    const metaNoMonday = me.activas_en_meta_no_activas_monday_gasto_7d ?? meRes.meta_activa_monday_no_activa_con_gasto_7d ?? 0;
+    const metaSinLeads = me.activas_en_meta_con_gasto_0_leads_7d ?? meRes.meta_activa_gasto_sin_leads_7d ?? me.meta_activa_gasto_sin_leads_7d ?? 0;
+    const metaSinFila = me.activas_en_meta_sin_fila_monday_gasto_7d ?? meRes.meta_activa_sin_fila_monday_con_gasto_7d ?? 0;
+    const metaNoDisp = me.activas_en_meta_propiedad_no_disponible_pazos ?? meRes.meta_activa_propiedad_no_disponible_pazos ?? 0;
+    const mondayPausadas = me.activas_en_monday_pausadas_en_meta ?? meRes.monday_activa_meta_no_activa ?? 0;
 
     const pctW = (a,b) => Math.min(100, Math.round((a / (b||1)) * 100));
     const oldDetails = card.querySelector('details');
@@ -1947,8 +1972,8 @@ window.__gcnBootCore = () => {
       '<div class="sd-wrap">'
       + '<div class="sd-pills">'
       +   '<span class="sd-pill"><i style="background:var(--amber)"></i>Pazos · ' + fmtN(disp) + ' disponibles</span>'
-      +   '<span class="sd-pill"><i style="background:var(--green)"></i>Monday · ' + fmtN((mo.descalces_estado_pazos_monday||0)+(mo.posibles_diferencias_agente||0)) + ' descalces</span>'
-      +   '<span class="sd-pill"><i style="background:var(--red)"></i>Meta Ads · ' + fmtN(me.activas_en_meta_con_gasto_0_leads_7d || 0) + ' campañas sin leads (7d)</span>'
+      +   '<span class="sd-pill"><i style="background:var(--green)"></i>Monday · ' + fmtN((descalces||0)+(mo.posibles_diferencias_agente||0)) + ' descalces</span>'
+      +   '<span class="sd-pill"><i style="background:var(--red)"></i>Meta Ads · ' + fmtN(metaSinLeads || 0) + ' campañas sin leads (7d)</span>'
       + '</div>'
       + '<div class="sd-grid">'
       +   '<div class="sd-card">'
@@ -1959,18 +1984,18 @@ window.__gcnBootCore = () => {
       +   '</div>'
       +   '<div class="sd-card">'
       +     '<div class="sd-card-h"><b>Monday</b><span>Marketing 3.0</span></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Descalces de estado Pazos / Monday</span><strong class="bad">' + fmtN(mo.descalces_estado_pazos_monday ?? 6) + '</strong></div><div class="sd-bar"><i class="bad" style="width:32%"></i></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Posibles diferencias de agente</span><strong class="warn">' + fmtN(mo.posibles_diferencias_agente ?? 9) + '</strong></div><div class="sd-bar"><i class="warn" style="width:45%"></i></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Standby sin seguimiento anotado</span><strong class="warn">' + fmtN(mo.standby_sin_seguimiento ?? 33) + ' / ' + fmtN(mo.standby_total ?? 38) + '</strong></div><div class="sd-bar"><i class="warn" style="width:' + pctW(mo.standby_sin_seguimiento??33, mo.standby_total??38) + '%"></i></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Standby que siguen activas en Meta</span><strong class="ok">' + fmtN(mo.standby_activas_en_meta ?? 0) + '</strong></div><div class="sd-bar"><i class="ok" style="width:4%"></i></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Descalces de estado Pazos / Monday</span><strong class="bad">' + fmtN(descalces) + '</strong></div><div class="sd-bar"><i class="bad" style="width:32%"></i></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Posibles diferencias de agente</span><strong class="warn">' + fmtN(mo.posibles_diferencias_agente ?? 0) + '</strong></div><div class="sd-bar"><i class="warn" style="width:45%"></i></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Standby sin seguimiento anotado</span><strong class="warn">' + fmtN(standbySin) + ' / ' + fmtN(standbyTotal) + '</strong></div><div class="sd-bar"><i class="warn" style="width:' + pctW(standbySin, standbyTotal) + '%"></i></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Standby que siguen activas en Meta</span><strong class="ok">' + fmtN(standbyMeta) + '</strong></div><div class="sd-bar"><i class="ok" style="width:4%"></i></div></div>'
       +   '</div>'
       +   '<div class="sd-card">'
       +     '<div class="sd-card-h"><b>Meta Ads</b><span>Ambas cuentas</span></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas en Meta, no activas en Monday (7d)</span><strong class="bad">' + fmtN(me.activas_en_meta_no_activas_monday_gasto_7d ?? 8) + '</strong></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas con gasto y 0 leads (7d)</span><strong class="warn">' + fmtN(me.activas_en_meta_con_gasto_0_leads_7d ?? 4) + '</strong></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas sin fila en Monday (con gasto 7d)</span><strong class="warn">' + fmtN(me.activas_en_meta_sin_fila_monday_gasto_7d ?? 2) + '</strong></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Propiedad no disponible en Pazos</span><strong class="warn">' + fmtN(me.activas_en_meta_propiedad_no_disponible_pazos ?? 1) + '</strong></div></div>'
-      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas en Monday, pausadas en Meta</span><strong class="warn">' + fmtN(me.activas_en_monday_pausadas_en_meta ?? 2) + '</strong></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas en Meta, no activas en Monday (7d)</span><strong class="bad">' + fmtN(metaNoMonday) + '</strong></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas con gasto y 0 leads (7d)</span><strong class="warn">' + fmtN(metaSinLeads) + '</strong></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas sin fila en Monday (con gasto 7d)</span><strong class="warn">' + fmtN(metaSinFila) + '</strong></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Propiedad no disponible en Pazos</span><strong class="warn">' + fmtN(metaNoDisp) + '</strong></div></div>'
+      +     '<div class="sd-row"><div class="sd-row-top"><span>Activas en Monday, pausadas en Meta</span><strong class="warn">' + fmtN(mondayPausadas) + '</strong></div></div>'
       +   '</div>'
       + '</div>'
       + '<div class="sd-next">'

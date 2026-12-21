@@ -1,5 +1,5 @@
 import { requireViewer } from "@/lib/auth";
-import { loadV7Live } from "@/lib/v7-live";
+import { loadV7Live, shellWithCorte } from "@/lib/v7-live";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -12,8 +12,10 @@ export async function GET(request: Request) {
   if (access instanceof Response) return access;
   const shell = await readFile(path.join(process.cwd(), "src/components/v7-shell.html"), "utf8");
   const live = await loadV7Live();
+  const data = live.data && typeof live.data === "object" ? (live.data as { corte?: unknown }) : null;
+  const corte = typeof data?.corte === "string" ? data.corte : null;
   return Response.json(
-    { shell, ...live },
+    { shell: shellWithCorte(shell, corte), ...live },
     { headers: NO_STORE },
   );
 }
