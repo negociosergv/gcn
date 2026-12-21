@@ -56,16 +56,29 @@ function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot)
 
   const nextV4 = asRecord(blocks.v4) ?? {};
   if (Array.isArray(snapshot.pipeline_propiedades)) nextV4.pipeline = snapshot.pipeline_propiedades;
+  const proyectosV4 = asRecord(snapshot.proyectos_v4);
+  if (asRecord(proyectosV4?.board_marketing)) nextV4.mktBoard = proyectosV4?.board_marketing;
+  if (asRecord(proyectosV4?.board_tecnologica)) nextV4.techBoard = proyectosV4?.board_tecnologica;
   blocks.v4 = nextV4;
 
   const nextV3 = asRecord(blocks.v3) ?? {};
   if (Array.isArray(snapshot.equipo_humano)) nextV3.humanTeam = snapshot.equipo_humano;
   if (Array.isArray(snapshot.decisiones_v3)) nextV3.cases = snapshot.decisiones_v3;
+  const proyectosV3 = asRecord(snapshot.proyectos_v3);
+  if (asRecord(proyectosV3?.board_tecnologica)) nextV3.techBoard = proyectosV3?.board_tecnologica;
+  if (asRecord(proyectosV3?.board_marketing)) nextV3.mktBoard = proyectosV3?.board_marketing;
+  const bots = asRecord(snapshot.bots_activos);
+  if (Array.isArray(bots?.bots)) nextV3.bots = bots.bots;
   blocks.v3 = nextV3;
 
   const nextFin = asRecord(blocks.fin) ?? {};
   if (snapshot.metricas_financieras) nextFin.fin = snapshot.metricas_financieras;
-  if (snapshot.salud_datos_multifuente) nextFin.salud = snapshot.salud_datos_multifuente;
+  if (snapshot.salud_datos_multifuente) {
+    nextFin.salud = snapshot.salud_datos_multifuente;
+    const nextV2 = asRecord(blocks.v2) ?? {};
+    nextV2.salud = snapshot.salud_datos_multifuente;
+    blocks.v2 = nextV2;
+  }
   const meta = asRecord(snapshot.meta_ads);
   if (Array.isArray(meta?.serie_diaria_completa)) {
     nextFin.meta_daily = meta.serie_diaria_completa;
@@ -83,6 +96,7 @@ function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot)
       };
     });
     if (Array.isArray(meta.cuentas)) nextV2.cuentas = meta.cuentas;
+    if (Array.isArray(meta.campanas)) nextV2.campanas = meta.campanas;
     if (typeof snapshot.generado === "string") nextV2.generado = snapshot.generado;
     blocks.v2 = nextV2;
   }
@@ -98,6 +112,11 @@ function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot)
     const day = snapshot.generado.slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(day)) nextData.corte = day;
   }
+  const monday = asRecord(snapshot.monday);
+  if (asRecord(monday?.audiovisual_estado)) nextData.av = monday?.audiovisual_estado;
+  if (asRecord(monday?.diseno_estado)) nextData.di = monday?.diseno_estado;
+  if (asRecord(monday?.cruce_monday_vs_pazos)) nextData.cruce = monday?.cruce_monday_vs_pazos;
+  if (monday?.aprobaciones_reales != null) nextData.aprobaciones_reales = monday.aprobaciones_reales;
   blocks.data = nextData;
 }
 

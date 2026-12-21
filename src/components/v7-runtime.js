@@ -37,11 +37,12 @@ function rangeDays(a,b){ const out=[]; for(let d=a; d<=b; d=addDays(d,1)) out.pu
 
 const MES_DESDE = CORTE ? CORTE.slice(0, 8) + '01' : '';
 const F = { sede:'todas', period:'mes', from:MES_DESDE, to:CORTE, canal:'', fuente:'', agente:'', op:'', distrito:'', prop:'' };
-const PERIODS = { hoy:[CORTE, CORTE], '7d':[addDays(CORTE, -6), CORTE], '18d':[MES_DESDE, CORTE], mes:[MES_DESDE, CORTE], nov:['2026-11-01','2026-11-30'] };
-const PERIOD_LABEL = { hoy:'Hoy · ' + labelD(CORTE), '7d':'Últimos 7 días (' + labelD(addDays(CORTE, -6)) + '–' + labelD(CORTE) + ')', '18d':'Mes · 1–' + labelD(CORTE), mes:'Mes · 1–' + labelD(CORTE), nov:'Noviembre completo', custom:'Rango personalizado' };
+const PERIODO_DESDE = MIN_DATE;
+const PERIODS = { hoy:[CORTE, CORTE], '7d':[addDays(CORTE, -6), CORTE], '18d':[MES_DESDE, CORTE], mes:[MES_DESDE, CORTE], todo:[PERIODO_DESDE, CORTE], nov:['2026-11-01','2026-11-30'] };
+const PERIOD_LABEL = { hoy:'Hoy · ' + labelD(CORTE), '7d':'Últimos 7 días (' + labelD(addDays(CORTE, -6)) + '–' + labelD(CORTE) + ')', '18d':'Mes · 1–' + labelD(CORTE), mes:'Mes · 1–' + labelD(CORTE), todo:'Todo · ' + labelD(PERIODO_DESDE) + '–' + labelD(CORTE), nov:'Noviembre completo', custom:'Rango personalizado' };
 function setPeriod(p){ F.period=p; if(PERIODS[p]){ [F.from,F.to]=PERIODS[p]; } }
 function prevRange(){
-  if(F.from==='2026-12-01' && F.to.startsWith('2026-12-')){
+  if(F.from===MES_DESDE && CORTE && F.to.startsWith(CORTE.slice(0, 7))){
     const day = F.to.slice(8,10);
     return ['2026-11-01', '2026-11-' + day];
   }
@@ -111,6 +112,10 @@ function applySnapshotSales(result, from, to){
     result.venUSD = { n: mes.ventas_count, suma: mes.ventas_usd };
     result.venPEN = { n: 0, suma: 0 };
   }
+  if(typeof mes.leads_pazos_venta === 'number') result.leads.total = mes.leads_pazos_venta;
+  if(typeof mes.visitas_realizadas === 'number') result.leads.visita = mes.visitas_realizadas;
+  if(typeof mes.visitas_solicitadas === 'number') result.leads.visita_sol = mes.visitas_solicitadas;
+  if(typeof mes.reservas_unicas === 'number') result.rmN = mes.reservas_unicas;
   return result;
 }
 function computePrev(){ const [a,b]=prevRange(); if(a < MIN_DATE) return null; return compute(a,b); }
@@ -473,10 +478,10 @@ function funnelStages(c){
   ];
   const ld = [
     {l:'Leads entrantes', v:c.leads.total, src:'Pazos'},
-    {l:'Contestó', v:c.leads.contesto, src:'Pazos'},
-    {l:'Visita / Solicitud de visita', v:c.leads.visita, src:'Pazos'},
-    {l:'Reserva / Minuta', v:c.leads.reserva, src:'Pazos · cohorte de leads'},
-    {l:'Venta cerrada', v:c.leads.venta, src:'Pazos · cohorte de leads'},
+    {l:'Visitas solicitadas', v:c.leads.visita_sol, src:'Pazos'},
+    {l:'Visitas realizadas', v:c.leads.visita, src:'Pazos'},
+    {l:'Reservas / Minutas', v:c.rmN, src:'Pazos · movimientos del periodo'},
+    {l:'Ventas cerradas', v:c.venN, src:'Pazos · cierres del periodo'},
   ];
   return {cap, ld};
 }
@@ -532,7 +537,7 @@ function renderFunnels(c){
   $$('[data-nocalif]').forEach(el => { el.innerHTML = '<b>'+fmt(c.leads.nocalif)+'</b><span>No califica / Lead falso · '+fpct(pct(c.leads.nocalif, c.leads.total))+' de los leads</span>'; });
   $$('[data-channels]').forEach(el => renderChannels(el, c.byCh, c.leads.total));
   $$('[data-funnel-total="capt"]').forEach(el => el.textContent = fpct(pct(c.capt.captadas, c.capt.leads)) + ' lead → captada');
-  $$('[data-funnel-total="leads"]').forEach(el => el.textContent = fpct(pct(c.leads.visita, c.leads.total)) + ' lead → visita');
+  $$('[data-funnel-total="leads"]').forEach(el => el.textContent = fpct(pct(c.venN, c.leads.total)) + ' lead → venta');
   $$('[data-capt-monday]').forEach(el => el.textContent = c.capt.captadas ? c.capt.enMonday + ' de ' + c.capt.captadas + ' captadas figuran en el Pipeline de Monday' : 'Sin captaciones en este filtro');
 }
 
@@ -1927,7 +1932,7 @@ window.__gcnBootCore = () => {
     const card = document.querySelector('article.card.health.health-multi');
     if(!card || !V7.salud) return;
     const pz = V7.salud.pazos || {};
-    const disp = pz.disponibles_total || 1108;
+    const disp = pz.disponibles_total || 0;
     const sinP = pz.sin_precio || 0;
     const sin30 = pz.sin_actualizar_30d || 0;
     const sinAg = pz.sin_agente || 0;
@@ -1943,7 +1948,7 @@ window.__gcnBootCore = () => {
       + '<div class="sd-pills">'
       +   '<span class="sd-pill"><i style="background:var(--amber)"></i>Pazos · ' + fmtN(disp) + ' disponibles</span>'
       +   '<span class="sd-pill"><i style="background:var(--green)"></i>Monday · ' + fmtN((mo.descalces_estado_pazos_monday||0)+(mo.posibles_diferencias_agente||0)) + ' descalces</span>'
-      +   '<span class="sd-pill"><i style="background:var(--red)"></i>Meta Ads · ' + fmtN(me.activas_en_meta_con_gasto_0_leads_7d||4) + ' campañas sin leads (7d)</span>'
+      +   '<span class="sd-pill"><i style="background:var(--red)"></i>Meta Ads · ' + fmtN(me.activas_en_meta_con_gasto_0_leads_7d || 0) + ' campañas sin leads (7d)</span>'
       + '</div>'
       + '<div class="sd-grid">'
       +   '<div class="sd-card">'
