@@ -8,7 +8,14 @@
 /* ===== GCN · Núcleo compartido de datos, filtros, decisiones y utilidades ===== */
 const D = window.GCN_DATA;
 const DICT = D.dicts;
-const CORTE = (D && typeof D.corte === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(D.corte)) ? D.corte : '2026-12-19';
+const CORTE = (function(){
+  if (D && typeof D.corte === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(D.corte)) return D.corte;
+  const hasta = window.GCN_V7_FIN && window.GCN_V7_FIN.fin && window.GCN_V7_FIN.fin.periodos && window.GCN_V7_FIN.fin.periodos.mes && window.GCN_V7_FIN.fin.periodos.mes.hasta;
+  if (typeof hasta === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(hasta)) return hasta;
+  const serie = window.GCN_V7_FIN && window.GCN_V7_FIN.meta_daily;
+  if (Array.isArray(serie) && serie.length && serie[serie.length - 1].fecha) return serie[serie.length - 1].fecha;
+  return '';
+})();
 const REF = CORTE;
 const MIN_DATE = '2026-11-01';
 const $ = (s, r=document) => r.querySelector(s);
@@ -28,7 +35,7 @@ function daysBetween(a,b){ return Math.round((parseD(b)-parseD(a))/864e5)+1; }
 function labelD(s){ const d=parseD(s); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
 function rangeDays(a,b){ const out=[]; for(let d=a; d<=b; d=addDays(d,1)) out.push(d); return out; }
 
-const MES_DESDE = CORTE.slice(0, 8) + '01';
+const MES_DESDE = CORTE ? CORTE.slice(0, 8) + '01' : '';
 const F = { sede:'todas', period:'mes', from:MES_DESDE, to:CORTE, canal:'', fuente:'', agente:'', op:'', distrito:'', prop:'' };
 const PERIODS = { hoy:[CORTE, CORTE], '7d':[addDays(CORTE, -6), CORTE], '18d':[MES_DESDE, CORTE], mes:[MES_DESDE, CORTE], nov:['2026-11-01','2026-11-30'] };
 const PERIOD_LABEL = { hoy:'Hoy · ' + labelD(CORTE), '7d':'Últimos 7 días (' + labelD(addDays(CORTE, -6)) + '–' + labelD(CORTE) + ')', '18d':'Mes · 1–' + labelD(CORTE), mes:'Mes · 1–' + labelD(CORTE), nov:'Noviembre completo', custom:'Rango personalizado' };
@@ -393,14 +400,16 @@ function syncFilterUI(){
   renderChips();
 }
 function initFilters(){
-  $$('[data-from],[data-to]').forEach(i => { i.max = REF; });
+  $$('[data-from],[data-to]').forEach(i => { if(REF) i.max = REF; else i.removeAttribute('max'); });
+  const spanBtn = document.querySelector('[data-period="18d"]');
+  if(spanBtn && CORTE) spanBtn.textContent = Number(CORTE.slice(8, 10)) + ' días (Dic)';
   $$('[data-sede]').forEach(b => b.addEventListener('click', () => { F.sede=b.dataset.sede; F.distrito=''; F.prop=''; syncFilterUI(); renderAll(); }));
   $$('[data-period]').forEach(b => b.addEventListener('click', () => { setPeriod(b.dataset.period); syncFilterUI(); renderAll(); }));
   const applyRange = () => {
     const fi = $('[data-from]'), ti = $('[data-to]'); if(!fi || !ti) return;
     const f = fi.value, t = ti.value; if(!f || !t) return;
     let a=f, b=t; if(a>b) [a,b]=[b,a];
-    if(a<MIN_DATE) a=MIN_DATE; if(b>REF) b=REF;
+    if(a<MIN_DATE) a=MIN_DATE; if(REF && b>REF) b=REF;
     $$('[data-from],[data-to]').forEach(i => { i.max = REF; });
     F.from=a; F.to=b; F.period='custom'; syncFilterUI(); renderAll();
   };
@@ -700,7 +709,7 @@ function renderMeta(){
       + '<div><b class="'+(sinLeads.length?'red':'green')+'">'+fmt(sinLeads.length)+'</b><span>activas con gasto y 0 leads (7 días)</span></div>'
       + '</div>'
       + (sinLeads.length ? '<div class="meta-alert"><span class="lbl">Gasto sin leads · 7 días</span>'+sinLeads.map(x => '<div><span>'+esc(x.nombre)+'</span><b>'+money2(x.gasto,cur)+'</b></div>').join('')+'</div>' : '')
-      + '<div class="fnote">19-dic (parcial, hasta ~01:21): '+money2(a.periodos.hoy19.inversion,cur)+' · '+fmt(a.periodos.hoy19.leads_meta)+' leads. Año al 19-dic: '+money2(a.periodos.ytd19.inversion,cur)+'.</div>';
+      + (a.periodos.hoy || a.periodos.hoy19 ? '<div class="fnote">Corte '+labelD(CORTE)+': '+money2((a.periodos.hoy || a.periodos.hoy19).inversion,cur)+' · '+fmt((a.periodos.hoy || a.periodos.hoy19).leads_meta)+' leads.</div>' : '');
   });
   renderMetaTable();
 }
@@ -2155,8 +2164,13 @@ window.__gcnBootCore = () => {
   // --- 4. TABLERO DE DECISIONES REDISEÑADO + 4TA OPCIÓN SELECCIONABLE (D) ---
   const PICK7 = {};
   const CUST7 = {};
+  function currentDecisionCases(){
+    const cases = window.GCN_V3?.cases || [];
+    const ids = new Set(cases.map(c => c.id));
+    return cases.filter(c => !(c.id === 'dec-aviacion-360' && ids.has('dec-opt-aviacion-3163')));
+  }
   function initPick7(){
-    (window.GCN_V3?.cases || []).forEach(c => {
+    currentDecisionCases().forEach(c => {
       if(!PICK7[c.id]){
         const rec = (c.opciones||[]).find(o => o.rec) || (c.opciones||[])[0];
         PICK7[c.id] = rec ? rec.l : 'A';
@@ -2167,7 +2181,7 @@ window.__gcnBootCore = () => {
     initPick7();
     const listEl = document.querySelector('#opt-board, #opt-list, .opt-list');
     if(!listEl) return;
-    const cases = window.GCN_V3?.cases || [];
+    const cases = currentDecisionCases();
 
     // Update toolbar counters
     const cnts = { todos: cases.length, pendiente:0, aprobada:0, ejecucion:0, descartada:0 };
@@ -2444,9 +2458,10 @@ window.__gcnBootCore = () => {
   };
   window.saveDec = saveDec;
   window.__gcnApplyDecisions = function (rows) {
+    const currentIds = new Set((window.GCN_V3?.cases || []).map(c => c.id));
     (rows || []).forEach((row) => {
       const lastDecision = row.ultimaDecision;
-      if (!lastDecision) return;
+      if (!lastDecision || (currentIds.size && !currentIds.has(row.id))) return;
       DEC[row.id] = {
         estado: row.estado === "aprobada" ? "aprobada" : row.estado === "descartada" ? "descartada" : "pendiente",
         opcion: lastDecision.opcion || lastDecision.selectedOption || "",

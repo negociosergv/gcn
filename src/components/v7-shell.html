@@ -40,7 +40,7 @@
       <div class="seg"><button data-sede="todas">Todas</button><button data-sede="lima">Lima</button><button data-sede="aqp">Arequipa</button></div>
       <span class="lbl">Periodo</span>
       <div class="seg"><button data-period="hoy">Hoy</button><button data-period="7d">7 días</button><button data-period="18d">18 días (Dic)</button><button data-period="mes">Mes</button></div>
-      <div class="range"><input type="date" class="date-in" data-from min="2026-11-01" max="2026-12-31" aria-label="Desde"><span class="muted">→</span><input type="date" class="date-in" data-to min="2026-11-01" max="2026-12-31" aria-label="Hasta"></div>
+      <div class="range"><input type="date" class="date-in" data-from min="2026-11-01" aria-label="Desde"><span class="muted">→</span><input type="date" class="date-in" data-to min="2026-11-01" aria-label="Hasta"></div>
       <button class="btn" data-adv-toggle aria-expanded="false">Filtros avanzados <span class="badge" data-adv-count style="display:none">0</span></button>
       <div class="chips"></div>
     </div>
@@ -231,11 +231,11 @@
       <div class="sub" id="fin-sub">Data real consolidada de Pazos × Meta Ads (TC referencial S/ 3.75 / US$ 1). Las cuentas contables sin fuente conectada figuran como [pendiente].</div>
     </div>
     <div class="fin-period-pills" id="fin-period-pills" role="group" aria-label="Periodo financiero">
-      <button type="button" class="fp-btn active" data-fp="mes">Dic 1–19</button>
-      <button type="button" class="fp-btn" data-fp="nov_eq">Nov 1–19</button>
+      <button type="button" class="fp-btn active" data-fp="mes">Mes</button>
+      <button type="button" class="fp-btn" data-fp="nov_eq">Nov equivalente</button>
       <button type="button" class="fp-btn" data-fp="nov">Nov completo</button>
       <button type="button" class="fp-btn" data-fp="u7">Últimos 7 días</button>
-      <button type="button" class="fp-btn" data-fp="hoy">Hoy 19 dic</button>
+      <button type="button" class="fp-btn" data-fp="hoy">Hoy</button>
     </div>
   </div>
   <div id="fin-root"></div>

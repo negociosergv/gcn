@@ -20,7 +20,7 @@ const ALLOWED = new Set([
 ]);
 
 export async function GET(request: Request) {
-  if (syncAuthorized(request)) {
+  if (await syncAuthorized(request)) {
     const rows = await listDecisiones();
     return json({
       decisiones: rows.map((row) => ({

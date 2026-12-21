@@ -35,6 +35,22 @@ function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
 }
 
+function snapshotCorte(snapshot: Snapshot, blocks: Record<BlockName, unknown>) {
+  const dates: string[] = [];
+  if (typeof snapshot.generado === "string" && /^\d{4}-\d{2}-\d{2}/.test(snapshot.generado)) dates.push(snapshot.generado.slice(0, 10));
+  const fin = asRecord(snapshot.metricas_financieras);
+  const periodos = asRecord(fin?.periodos);
+  const mes = asRecord(periodos?.mes);
+  if (typeof mes?.hasta === "string") dates.push(mes.hasta);
+  const meta = asRecord(snapshot.meta_ads);
+  const serie = Array.isArray(meta?.serie_diaria_completa) ? meta.serie_diaria_completa : [];
+  const last = asRecord(serie[serie.length - 1]);
+  if (typeof last?.fecha === "string") dates.push(last.fecha);
+  const data = asRecord(blocks.data);
+  if (typeof data?.corte === "string") dates.push(data.corte);
+  return dates.filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort().at(-1) ?? null;
+}
+
 function overlaySnapshot(blocks: Record<BlockName, unknown>, snapshot: Snapshot) {
   if (snapshot.version !== "v7") return;
 
@@ -89,6 +105,10 @@ export async function loadV7Live() {
     blocks[key] = bundle && key in bundle ? clone(bundle[key]) : clone(BASE[key]);
   }
   overlaySnapshot(blocks, stored.seed);
+  const corte = snapshotCorte(stored.seed, blocks);
+  const nextData = asRecord(blocks.data) ?? {};
+  if (corte) nextData.corte = corte;
+  blocks.data = nextData;
   return {
     ...blocks,
     syncedAt: stored.recibidoEn,

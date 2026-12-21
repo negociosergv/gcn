@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   if (!syncTokenConfigured()) {
     return json({ error: "El token de sincronización aún no está configurado." }, 503);
   }
-  if (!syncAuthorized(request)) {
+  if (!(await syncAuthorized(request))) {
     return json({ error: "No autorizado." }, 401);
   }
   const parsed = await readJsonLimited(request, 200_000);
